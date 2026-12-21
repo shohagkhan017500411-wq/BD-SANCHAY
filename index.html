@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD সঞ্চয়</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:#f5f6f7;color:#333;
+ padding-bottom:85px;
+}
+.header{
+ background:#078449;color:white;
+ padding:18px 16px 22px;
+ border-radius:0 0 20px 20px;
+}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold}
+.top-icons{display:flex;gap:18px;font-size:23px}
+.account{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-top:25px;
+}
+.welcome{font-size:14px}
+.balance{
+ background:white;color:#078449;
+ padding:9px 13px;border-radius:25px;
+ font-size:14px;font-weight:bold;
+ border:0;
+}
+.balance small{font-size:11px}
+.services{padding:20px 13px}
+.heading{font-size:18px;font-weight:bold;margin-bottom:18px}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:23px 10px;
+}
+.service{
+ text-align:center;border:0;background:none;
+ cursor:pointer;color:#333;font-size:13px;
+}
+.service-icon{
+ width:59px;height:59px;border-radius:18px;
+ background:white;display:flex;
+ align-items:center;justify-content:center;
+ margin:0 auto 8px;
+ font-size:27px;color:#078449;
+ box-shadow:0 2px 8px #0000000b;
+}
+.section{padding:0 15px 18px}
+.section-title{
+ font-size:17px;font-weight:bold;
+ margin-bottom:13px;
+}
+.history{
+ background:white;border-radius:13px;
+ padding:25px;text-align:center;
+ color:#888;font-size:14px;
+}
+.extra{
+ background:white;border-radius:13px;
+ padding:15px;margin-top:15px;
+}
+.extra-item{
+ padding:12px 0;border-bottom:1px solid #eee;
+ font-size:14px;
+}
+.extra-item:last-child{border:0}
+.bottom{
+ position:fixed;bottom:0;left:0;width:100%;
+ height:76px;background:white;
+ display:flex;align-items:center;
+ justify-content:space-around;
+ box-shadow:0 -2px 10px #00000012;
+ z-index:10;
+}
+.nav{
+ border:0;background:none;color:#777;
+ display:flex;flex-direction:column;
+ align-items:center;gap:5px;
+ font-size:12px;cursor:pointer;
+ min-width:55px;
+}
+.nav .symbol{font-size:27px}
+.nav.active{color:#078449;font-weight:bold}
+.qr{
+ width:66px;height:66px;border-radius:50%;
+ background:linear-gradient(140deg,#ff603d,#e52228);
+ color:white;font-size:34px;
+ display:flex;align-items:center;
+ justify-content:center;
+ margin-top:-35px;
+ box-shadow:0 4px 12px #0003;
+ border:4px solid white;
+}
+.page{
+ display:none;padding:22px 16px;
+}
+.page.active{display:block}
+.back{
+ border:0;background:none;color:#078449;
+ font-size:16px;margin-bottom:20px;
+}
+.page h2{margin-bottom:18px}
+.notice{
+ background:#fff4d8;color:#795b13;
+ padding:12px;border-radius:10px;
+ font-size:13px;line-height:1.6;
+ margin:15px;
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+ <div class="top">
+  <div class="logo">BD সঞ্চয়</div>
+  <div class="top-icons">
+   <span onclick="alert('নোটিফিকেশন নেই')">♧</span>
+   <span onclick="openPage('profile')">👤</span>
+  </div>
+ </div>
+ <div class="account">
+  <div class="welcome">স্বাগতম!</div>
+  <button class="balance" onclick="toggleBalance()">
+   <span id="balanceText">ব্যালেন্স দেখুন</span>　⌄
+  </button>
+ </div>
+</header>
+
+<main id="home">
+ <div class="services">
+  <div class="heading">সেবাসমূহ</div>
+  <div class="grid">
+   <button class="service" onclick="openPage('send')">
+    <div class="service-icon">➤</div>সেন্ড মানি
+   </button>
+   <button class="service" onclick="openPage('cashout')">
+    <div class="service-icon">💸</div>ক্যাশ আউট
+   </button>
+   <button class="service" onclick="openPage('cashin')">
+    <div class="service-icon">📥</div>ক্যাশ ইন
+   </button>
+   <button class="service" onclick="openPage('add')">
+    <div class="service-icon">＋</div>অ্যাড মানি
+   </button>
+   <button class="service" onclick="openPage('payment')">
+    <div class="service-icon">▤</div>পেমেন্ট
+   </button>
+   <button class="service" onclick="openPage('recharge')">
+    <div class="service-icon">📱</div>মোবাইল রিচার্জ
+   </button>
+   <button class="service" onclick="openPage('bill')">
+    <div class="service-icon">⚡</div>পে বিল
+   </button>
+   <button class="service" onclick="openPage('saving')">
+    <div class="service-icon">🐷</div>সঞ্চয়
+   </button>
+   <button class="service" onclick="openPage('more')">
+    <div class="service-icon">▦</div>আরও
+   </button>
+  </div>
+ </div>
+
+ <div class="section">
+  <div class="section-title">সাম্প্রতিক লেনদেন</div>
+  <div class="history">
+   <div style="font-size:30px;margin-bottom:8px">▤</div>
+   এখনো কোনো লেনদেন নেই
+  </div>
+  <div class="extra">
+   <div class="section-title">অন্যান্য সুবিধা</div>
+   <div class="extra-item" onclick="openPage('saving')">📊　সঞ্চয়ের হিসাব ও রিপোর্ট　›</div>
+   <div class="extra-item" onclick="openPage('support')">🎧　কাস্টমার সাপোর্ট　›</div>
+  </div>
+ </div>
+ <div class="notice">
+  এটি ডেমো ওয়ালেট। এখানে বাস্তব টাকা জমা, পাঠানো বা উত্তোলন করা যায় না।
+ </div>
+</main>
+
+<!-- অন্যান্য পেজ -->
+<div class="page" id="otherPage">
+ <button class="back" onclick="goHome()">← ফিরে যান</button>
+ <h2 id="pageTitle">সেবা</h2>
+ <div id="pageContent"></div>
+</div>
+
+<!-- নিচের মেনু -->
+<nav class="bottom">
+ <button class="nav active" onclick="goHome()">
+  <span class="symbol">◉</span>হোম
+ </button>
+ <button class="nav" onclick="openPage('history')">
+  <span class="symbol">▤</span>লেনদেন
+ </button>
+ <button class="nav" onclick="openPage('qr')">
+  <span class="qr">▦</span>
+ </button>
+ <button class="nav" onclick="openPage('contacts')">
+  <span class="symbol">♧</span>কন্টাক্টস
+ </button>
+ <button class="nav" onclick="openPage('menu')">
+  <span class="symbol">☰</span>আমার BD সঞ্চয়
+ </button>
+</nav>
+
+<script>
+let balanceVisible=false;
+const demoBalance=10000;
+
+function toggleBalance(){
+ balanceVisible=!balanceVisible;
+ document.getElementById('balanceText').textContent=
+ balanceVisible?'৳ '+demoBalance.toLocaleString('en-IN'):'ব্যালেন্স দেখুন';
+}
+
+const pages={
+ send:['সেন্ড মানি','অন্য সদস্যকে টাকা পাঠানোর সুবিধা ভবিষ্যতে চালু হবে।'],
+ cashout:['ক্যাশ আউট','টাকা উত্তোলনের সুবিধা ভবিষ্যতে চালু হবে।'],
+ cashin:['ক্যাশ ইন','টাকা জমার সুবিধা ভবিষ্যতে চালু হবে।'],
+ add:['অ্যাড মানি','পেমেন্ট পার্টনার যুক্ত হলে এই সুবিধা চালু হবে।'],
+ payment:['পেমেন্ট','পেমেন্ট সুবিধা ভবিষ্যতে চালু হবে।'],
+ recharge:['মোবাইল রিচার্জ','মোবাইল রিচার্জ সুবিধা ভবিষ্যতে চালু হবে।'],
+ bill:['পে বিল','বিল পেমেন্ট সুবিধা ভবিষ্যতে চালু হবে।'],
+ saving:['সঞ্চয়','এখানে সঞ্চয়ের হিসাব ও রিপোর্ট দেখা যাবে।'],
+ more:['আরও সেবা','আরও নতুন সেবা যুক্ত করা হবে।'],
+ profile:['আমার প্রোফাইল','সদস্যের নাম, মোবাইল নম্বর ও অ্যাকাউন্ট তথ্য।'],
+ history:['লেনদেন','এখনো কোনো লেনদেন নেই।'],
+ qr:['QR স্ক্যান','QR স্ক্যান সুবিধা ভবিষ্যতে চালু হবে।'],
+ contacts:['কন্টাক্টস','সদস্যদের কন্টাক্ট তালিকা।'],
+ menu:['আমার BD সঞ্চয়','প্রোফাইল, সেটিংস, নিরাপত্তা ও সাপোর্ট।'],
+ support:['কাস্টমার সাপোর্ট','সাপোর্ট সুবিধা ভবিষ্যতে চালু হবে।']
+};
+
+function openPage(name){
+ const data=pages[name]||['সেবা','এই সুবিধা ভবিষ্যতে চালু হবে।'];
+ document.getElementById('home').style.display='none';
+ document.getElementById('otherPage').classList.add('active');
+ document.getElementById('pageTitle').textContent=data[0];
+ document.getElementById('pageContent').innerHTML=
+ '<div class="history">'+data[1]+'</div>';
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+}
+function goHome(){
+ document.getElementById('home').style.display='block';
+ document.getElementById('otherPage').classList.remove('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ document.querySelector('.nav').classList.add('active');
+}
+</script>
+</body>
+</html>
