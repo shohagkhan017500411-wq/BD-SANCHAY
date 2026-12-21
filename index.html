@@ -8,249 +8,244 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
- font-family:Arial,"Noto Sans Bengali",sans-serif;
- background:#f5f6f7;color:#333;
- padding-bottom:85px;
+ font-family:Arial,sans-serif;
+ background:#f1f7f3;
+ color:#183b2a;
+ padding-bottom:90px
 }
-.header{
- background:#078449;color:white;
- padding:18px 16px 22px;
- border-radius:0 0 20px 20px;
+header{
+ background:linear-gradient(135deg,#087b45,#13ad67);
+ color:white;padding:22px 18px 25px;
+ border-radius:0 0 25px 25px;
+ box-shadow:0 5px 15px #087b4540
 }
 .top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold}
-.top-icons{display:flex;gap:18px;font-size:23px}
-.account{
- display:flex;justify-content:space-between;
- align-items:center;margin-top:25px;
+.brand{font-size:25px;font-weight:800}
+.topicons{display:flex;gap:12px}
+.circle{
+ width:40px;height:40px;border-radius:50%;
+ background:#ffffff28;display:grid;place-items:center;
+ font-size:22px
 }
-.welcome{font-size:14px}
 .balance{
- background:white;color:#078449;
- padding:9px 13px;border-radius:25px;
- font-size:14px;font-weight:bold;
- border:0;
+ margin-top:22px;background:#ffffff20;
+ padding:15px;border-radius:17px
 }
-.balance small{font-size:11px}
-.services{padding:20px 13px}
-.heading{font-size:18px;font-weight:bold;margin-bottom:18px}
+.balance small{opacity:.9}
+.amount{font-size:27px;font-weight:bold;margin-top:5px}
+.container{padding:17px}
+.section-title{font-size:18px;font-weight:bold;margin:12px 0}
 .grid{
  display:grid;grid-template-columns:repeat(3,1fr);
- gap:23px 10px;
+ gap:13px
 }
 .service{
- text-align:center;border:0;background:none;
- cursor:pointer;color:#333;font-size:13px;
+ background:white;border-radius:17px;padding:14px 5px;
+ text-align:center;box-shadow:0 4px 12px #163e2810;
+ border:1px solid #e7f0e9;cursor:pointer
 }
-.service-icon{
- width:59px;height:59px;border-radius:18px;
- background:white;display:flex;
- align-items:center;justify-content:center;
- margin:0 auto 8px;
- font-size:27px;color:#078449;
- box-shadow:0 2px 8px #0000000b;
+.ico{
+ width:55px;height:55px;margin:0 auto 10px;
+ border-radius:17px;display:grid;place-items:center;
+ font-size:30px;
+ background:linear-gradient(145deg,#ffffff,#dcefe3);
+ box-shadow:5px 6px 10px #183b2a20,
+ inset -3px -3px 6px #b8d8c3,
+ inset 3px 3px 6px white;
+ text-shadow:2px 3px 3px #0003;
 }
-.section{padding:0 15px 18px}
-.section-title{
- font-size:17px;font-weight:bold;
- margin-bottom:13px;
+.service p{font-size:12px;font-weight:bold}
+.card{
+ background:white;padding:17px;border-radius:17px;
+ margin-top:16px;box-shadow:0 4px 12px #163e2810
 }
-.history{
- background:white;border-radius:13px;
- padding:25px;text-align:center;
- color:#888;font-size:14px;
+.transaction{
+ display:flex;justify-content:space-between;
+ padding:12px 0;border-bottom:1px solid #edf1ee;
+ font-size:13px
 }
-.extra{
- background:white;border-radius:13px;
- padding:15px;margin-top:15px;
-}
-.extra-item{
- padding:12px 0;border-bottom:1px solid #eee;
- font-size:14px;
-}
-.extra-item:last-child{border:0}
+.transaction:last-child{border:0}
 .bottom{
  position:fixed;bottom:0;left:0;width:100%;
- height:76px;background:white;
- display:flex;align-items:center;
- justify-content:space-around;
- box-shadow:0 -2px 10px #00000012;
- z-index:10;
+ height:76px;background:white;display:flex;
+ justify-content:space-around;align-items:center;
+ box-shadow:0 -4px 15px #00000012;z-index:5
 }
-.nav{
- border:0;background:none;color:#777;
- display:flex;flex-direction:column;
- align-items:center;gap:5px;
- font-size:12px;cursor:pointer;
- min-width:55px;
+.navitem{
+ flex:1;text-align:center;font-size:11px;
+ color:#738278;cursor:pointer
 }
-.nav .symbol{font-size:27px}
-.nav.active{color:#078449;font-weight:bold}
+.navitem span{display:block;font-size:22px;margin-bottom:4px}
+.navitem.active{color:#079452;font-weight:bold}
 .qr{
- width:66px;height:66px;border-radius:50%;
- background:linear-gradient(140deg,#ff603d,#e52228);
- color:white;font-size:34px;
- display:flex;align-items:center;
- justify-content:center;
- margin-top:-35px;
- box-shadow:0 4px 12px #0003;
- border:4px solid white;
+ width:59px;height:59px;border-radius:50%;
+ background:linear-gradient(145deg,#16c779,#087b45);
+ color:white;font-size:28px;
+ display:grid;place-items:center;
+ margin:-29px auto 3px;
+ border:5px solid white;
+ box-shadow:0 5px 12px #087b4540
 }
-.page{
- display:none;padding:22px 16px;
-}
+.page{display:none}
 .page.active{display:block}
-.back{
- border:0;background:none;color:#078449;
- font-size:16px;margin-bottom:20px;
+.action{
+ background:#0b9d59;color:white;border:0;
+ padding:13px;border-radius:12px;width:100%;
+ font-size:15px;margin-top:15px
 }
-.page h2{margin-bottom:18px}
-.notice{
- background:#fff4d8;color:#795b13;
- padding:12px;border-radius:10px;
- font-size:13px;line-height:1.6;
- margin:15px;
+input{
+ width:100%;padding:13px;border:1px solid #ddd;
+ border-radius:10px;margin-top:12px;font-size:15px
 }
+.back{color:#07894c;margin-bottom:18px;cursor:pointer}
+.notice{font-size:12px;color:#748278;line-height:1.6}
 </style>
 </head>
 <body>
 
-<header class="header">
+<header>
  <div class="top">
-  <div class="logo">BD সঞ্চয়</div>
-  <div class="top-icons">
-   <span onclick="alert('নোটিফিকেশন নেই')">♧</span>
-   <span onclick="openPage('profile')">👤</span>
+  <div class="brand">🌿 BD সঞ্চয়</div>
+  <div class="topicons">
+   <div class="circle" onclick="alert('নোটিফিকেশন')">🔔</div>
+   <div class="circle" onclick="showPage('profile')">👤</div>
   </div>
  </div>
- <div class="account">
-  <div class="welcome">স্বাগতম!</div>
-  <button class="balance" onclick="toggleBalance()">
-   <span id="balanceText">ব্যালেন্স দেখুন</span>　⌄
-  </button>
+ <div class="balance">
+  <small>আপনার ডেমো ব্যালেন্স</small>
+  <div class="top">
+   <div class="amount" id="balance">৳ ••••••</div>
+   <div class="circle" onclick="toggleBalance()">👁️</div>
+  </div>
  </div>
 </header>
 
-<main id="home">
- <div class="services">
-  <div class="heading">সেবাসমূহ</div>
-  <div class="grid">
-   <button class="service" onclick="openPage('send')">
-    <div class="service-icon">➤</div>সেন্ড মানি
-   </button>
-   <button class="service" onclick="openPage('cashout')">
-    <div class="service-icon">💸</div>ক্যাশ আউট
-   </button>
-   <button class="service" onclick="openPage('cashin')">
-    <div class="service-icon">📥</div>ক্যাশ ইন
-   </button>
-   <button class="service" onclick="openPage('add')">
-    <div class="service-icon">＋</div>অ্যাড মানি
-   </button>
-   <button class="service" onclick="openPage('payment')">
-    <div class="service-icon">▤</div>পেমেন্ট
-   </button>
-   <button class="service" onclick="openPage('recharge')">
-    <div class="service-icon">📱</div>মোবাইল রিচার্জ
-   </button>
-   <button class="service" onclick="openPage('bill')">
-    <div class="service-icon">⚡</div>পে বিল
-   </button>
-   <button class="service" onclick="openPage('saving')">
-    <div class="service-icon">🐷</div>সঞ্চয়
-   </button>
-   <button class="service" onclick="openPage('more')">
-    <div class="service-icon">▦</div>আরও
-   </button>
-  </div>
+<main class="container">
+
+<section class="page active" id="home">
+ <div class="section-title">সেবা সমূহ</div>
+ <div class="grid">
+  <div class="service" onclick="openService('Send Money')"><div class="ico">💸</div><p>Send Money</p></div>
+  <div class="service" onclick="openService('Cash Out')"><div class="ico">🏧</div><p>Cash Out</p></div>
+  <div class="service" onclick="openService('Cash In')"><div class="ico">💵</div><p>Cash In</p></div>
+  <div class="service" onclick="openService('Add Money')"><div class="ico">💳</div><p>Add Money</p></div>
+  <div class="service" onclick="openService('Payment')"><div class="ico">🛍️</div><p>Payment</p></div>
+  <div class="service" onclick="openService('Mobile Recharge')"><div class="ico">📱</div><p>Mobile Recharge</p></div>
+  <div class="service" onclick="openService('Pay Bill')"><div class="ico">🧾</div><p>Pay Bill</p></div>
+  <div class="service" onclick="openService('Savings')"><div class="ico">🏦</div><p>Savings</p></div>
+  <div class="service" onclick="openService('More Services')"><div class="ico">✨</div><p>More</p></div>
  </div>
 
- <div class="section">
-  <div class="section-title">সাম্প্রতিক লেনদেন</div>
-  <div class="history">
-   <div style="font-size:30px;margin-bottom:8px">▤</div>
-   এখনো কোনো লেনদেন নেই
-  </div>
-  <div class="extra">
-   <div class="section-title">অন্যান্য সুবিধা</div>
-   <div class="extra-item" onclick="openPage('saving')">📊　সঞ্চয়ের হিসাব ও রিপোর্ট　›</div>
-   <div class="extra-item" onclick="openPage('support')">🎧　কাস্টমার সাপোর্ট　›</div>
-  </div>
+ <div class="card">
+  <div class="section-title">📊 সঞ্চয় রিপোর্ট</div>
+  <p class="notice">আপনার সঞ্চয়ের হিসাব এখানে দেখতে পারবেন।</p>
+  <button class="action" onclick="openService('Savings Report')">রিপোর্ট দেখুন</button>
  </div>
- <div class="notice">
-  এটি ডেমো ওয়ালেট। এখানে বাস্তব টাকা জমা, পাঠানো বা উত্তোলন করা যায় না।
+
+ <div class="card">
+  <div class="section-title">🕘 সাম্প্রতিক লেনদেন</div>
+  <div class="transaction"><span>কোনো লেনদেন নেই</span><span>—</span></div>
  </div>
+
+ <div class="card" onclick="openService('Support')">
+  <div class="section-title">🎧 কাস্টমার সাপোর্ট</div>
+  <p class="notice">সাহায্যের জন্য এখানে ক্লিক করুন।</p>
+ </div>
+</section>
+
+<section class="page" id="transactions">
+ <div class="section-title">📋 Transactions</div>
+ <div class="card">
+  <p>এখনো কোনো লেনদেন নেই।</p>
+ </div>
+</section>
+
+<section class="page" id="contacts">
+ <div class="section-title">👥 Contacts</div>
+ <div class="card">
+  <p>আপনার পরিচিত কন্টাক্ট এখানে দেখা যাবে।</p>
+ </div>
+</section>
+
+<section class="page" id="profile">
+ <div class="back" onclick="showPage('home')">← ফিরে যান</div>
+ <div class="card" style="text-align:center">
+  <div class="ico">👤</div>
+  <h2>My BD সঞ্চয়</h2>
+  <p class="notice">আপনার প্রোফাইল</p>
+ </div>
+ <div class="card">
+  <p>নাম: Guest User</p><br>
+  <p>অ্যাকাউন্ট: Demo</p><br>
+  <p>স্ট্যাটাস: Demo Mode</p>
+ </div>
+</section>
+
+<section class="page" id="service">
+ <div class="back" onclick="showPage('home')">← হোমে ফিরে যান</div>
+ <div class="card">
+  <div class="ico" id="serviceIcon">✨</div>
+  <h2 id="serviceTitle">Service</h2>
+  <p class="notice" style="margin-top:12px">
+   এই ফিচারটি বর্তমানে ডেমো অবস্থায় আছে।
+   বাস্তব লেনদেন চালু হয়নি।
+  </p>
+  <input placeholder="মোবাইল নম্বর / তথ্য লিখুন">
+  <input placeholder="পরিমাণ লিখুন (৳)" type="number">
+  <button class="action" onclick="alert('এই ফিচারটি এখনো চালু হয়নি।')">Continue</button>
+ </div>
+</section>
+
 </main>
 
-<!-- অন্যান্য পেজ -->
-<div class="page" id="otherPage">
- <button class="back" onclick="goHome()">← ফিরে যান</button>
- <h2 id="pageTitle">সেবা</h2>
- <div id="pageContent"></div>
-</div>
-
-<!-- নিচের মেনু -->
 <nav class="bottom">
- <button class="nav active" onclick="goHome()">
-  <span class="symbol">◉</span>হোম
- </button>
- <button class="nav" onclick="openPage('history')">
-  <span class="symbol">▤</span>লেনদেন
- </button>
- <button class="nav" onclick="openPage('qr')">
-  <span class="qr">▦</span>
- </button>
- <button class="nav" onclick="openPage('contacts')">
-  <span class="symbol">♧</span>কন্টাক্টস
- </button>
- <button class="nav" onclick="openPage('menu')">
-  <span class="symbol">☰</span>আমার BD সঞ্চয়
- </button>
+ <div class="navitem active" onclick="showPage('home',this)">
+  <span>🏠</span>Home
+ </div>
+ <div class="navitem" onclick="showPage('transactions',this)">
+  <span>📜</span>Transactions
+ </div>
+ <div class="navitem" onclick="alert('QR Scan এখনো ডেমো')">
+  <div class="qr">▦</div>Scan
+ </div>
+ <div class="navitem" onclick="showPage('contacts',this)">
+  <span>👥</span>Contacts
+ </div>
+ <div class="navitem" onclick="showPage('profile',this)">
+  <span>👤</span>My Account
+ </div>
 </nav>
 
 <script>
-let balanceVisible=false;
-const demoBalance=10000;
+let visible=false;
 
 function toggleBalance(){
- balanceVisible=!balanceVisible;
- document.getElementById('balanceText').textContent=
- balanceVisible?'৳ '+demoBalance.toLocaleString('en-IN'):'ব্যালেন্স দেখুন';
+ visible=!visible;
+ document.getElementById('balance').innerText=
+ visible?'৳ 10,000':'৳ ••••••';
 }
 
-const pages={
- send:['সেন্ড মানি','অন্য সদস্যকে টাকা পাঠানোর সুবিধা ভবিষ্যতে চালু হবে।'],
- cashout:['ক্যাশ আউট','টাকা উত্তোলনের সুবিধা ভবিষ্যতে চালু হবে।'],
- cashin:['ক্যাশ ইন','টাকা জমার সুবিধা ভবিষ্যতে চালু হবে।'],
- add:['অ্যাড মানি','পেমেন্ট পার্টনার যুক্ত হলে এই সুবিধা চালু হবে।'],
- payment:['পেমেন্ট','পেমেন্ট সুবিধা ভবিষ্যতে চালু হবে।'],
- recharge:['মোবাইল রিচার্জ','মোবাইল রিচার্জ সুবিধা ভবিষ্যতে চালু হবে।'],
- bill:['পে বিল','বিল পেমেন্ট সুবিধা ভবিষ্যতে চালু হবে।'],
- saving:['সঞ্চয়','এখানে সঞ্চয়ের হিসাব ও রিপোর্ট দেখা যাবে।'],
- more:['আরও সেবা','আরও নতুন সেবা যুক্ত করা হবে।'],
- profile:['আমার প্রোফাইল','সদস্যের নাম, মোবাইল নম্বর ও অ্যাকাউন্ট তথ্য।'],
- history:['লেনদেন','এখনো কোনো লেনদেন নেই।'],
- qr:['QR স্ক্যান','QR স্ক্যান সুবিধা ভবিষ্যতে চালু হবে।'],
- contacts:['কন্টাক্টস','সদস্যদের কন্টাক্ট তালিকা।'],
- menu:['আমার BD সঞ্চয়','প্রোফাইল, সেটিংস, নিরাপত্তা ও সাপোর্ট।'],
- support:['কাস্টমার সাপোর্ট','সাপোর্ট সুবিধা ভবিষ্যতে চালু হবে।']
-};
-
-function openPage(name){
- const data=pages[name]||['সেবা','এই সুবিধা ভবিষ্যতে চালু হবে।'];
- document.getElementById('home').style.display='none';
- document.getElementById('otherPage').classList.add('active');
- document.getElementById('pageTitle').textContent=data[0];
- document.getElementById('pageContent').innerHTML=
- '<div class="history">'+data[1]+'</div>';
- document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+function showPage(id,el){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.navitem').forEach(n=>n.classList.remove('active'));
+ if(el)el.classList.add('active');
+ window.scrollTo(0,0);
 }
-function goHome(){
- document.getElementById('home').style.display='block';
- document.getElementById('otherPage').classList.remove('active');
- document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
- document.querySelector('.nav').classList.add('active');
+
+function openService(name){
+ document.getElementById('serviceTitle').innerText=name;
+ const icons={
+  'Send Money':'💸','Cash Out':'🏧','Cash In':'💵',
+  'Add Money':'💳','Payment':'🛍️',
+  'Mobile Recharge':'📱','Pay Bill':'🧾',
+  'Savings':'🏦','More Services':'✨',
+  'Savings Report':'📊','Support':'🎧'
+ };
+ document.getElementById('serviceIcon').innerText=icons[name]||'✨';
+ showPage('service');
 }
 </script>
+
 </body>
 </html>
