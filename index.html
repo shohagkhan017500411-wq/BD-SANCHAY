@@ -9,248 +9,273 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#04150f;color:white;font-family:Arial,sans-serif;padding-bottom:95px}
+body{
+ background:#04150f;color:white;
+ font-family:Arial,sans-serif;
+ padding-bottom:95px
+}
 button{cursor:pointer}
-header{background:linear-gradient(135deg,#073b29,#04150f);padding:20px 15px;border-bottom:1px solid #126b46}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:900}
+
+header{
+ background:linear-gradient(135deg,#073b29,#04150f);
+ padding:15px;border-bottom:1px solid #126b46;
+}
+.new-top{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;
+}
+.logo{font-size:21px;font-weight:900}
 .logo span{color:#00ed80}
-.head-icons{display:flex;gap:14px}
-.head-icons button{background:none;border:0;color:white;font-size:23px}
-.tag{text-align:center;color:#a4c9b7;margin-top:8px;font-size:13px;letter-spacing:2px}
+.menu-dots{
+ background:none;border:0;color:white;
+ font-size:30px;width:35px;
+}
+.diamond{
+ display:flex;align-items:center;gap:7px;
+ background:#103d2c;padding:9px 12px;
+ border-radius:25px;color:white;
+ font-weight:bold;border:1px solid #167c57;
+ white-space:nowrap;
+}
+.diamond-icon{font-size:22px}
 
-.icon3d{display:inline-grid;place-items:center;filter:drop-shadow(0 5px 3px #0008)}
-
-.profile{margin:17px 12px;background:linear-gradient(145deg,#124c36,#09271e);padding:15px;border-radius:20px;display:flex;align-items:center;gap:13px;border:1px solid #197b50;box-shadow:0 7px 0 #031b12}
-.avatar{width:65px;height:65px;border-radius:50%;background:linear-gradient(145deg,#20ff9a,#087445);border:3px solid #00f58a;display:grid;place-items:center;font-size:29px;color:#003b24}
-.profile-info{flex:1}
-.profile-info h3{font-size:18px}
-.profile-info p{color:#a9cabb;font-size:13px;margin-top:6px}
-.online{color:#00f58a!important}
-
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:20px 12px}
-.action{height:112px;border:0;border-radius:19px;color:white;font-size:14px;font-weight:bold;box-shadow:0 7px 0 #0008}
-.action:active,.small-btn:active{transform:translateY(3px)}
-.action .icon3d{display:block;font-size:34px;margin-bottom:10px}
-.create{background:linear-gradient(145deg,#a05aff,#5114cb)}
-.join{background:linear-gradient(145deg,#42aaff,#0755c5)}
-.group{background:linear-gradient(145deg,#ff5890,#c9004e)}
-
-.section{margin:24px 12px 12px}
-.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
-.section-title h3{font-size:19px}
-.section-title span{color:#00e878;font-size:13px}
-
-.room{background:linear-gradient(145deg,#10382a,#081e17);border:1px solid #176044;padding:13px;border-radius:17px;margin-bottom:11px;display:flex;align-items:center;gap:12px;box-shadow:0 5px 0 #020e09}
-.room-icon{width:53px;height:53px;flex-shrink:0;border-radius:16px;background:linear-gradient(145deg,#1c9c67,#075132);display:grid;place-items:center;font-size:27px}
-.room-info{flex:1;min-width:0}
-.room-info h4{font-size:15px;overflow-wrap:anywhere}
-.room-info p{font-size:12px;color:#9cb9ad;margin-top:7px}
-.live{color:#00e878}
-.small-btn{background:linear-gradient(145deg,#31ff9b,#00a958);color:#00321d;border:0;padding:10px 16px;border-radius:25px;font-weight:bold}
+.home-shortcuts{
+ display:flex;gap:10px;
+ justify-content:flex-end;margin-top:15px;
+}
+.shortcut{
+ flex:1;max-width:160px;
+ background:linear-gradient(145deg,#14583d,#09291d);
+ border:1px solid #197b50;color:white;
+ border-radius:13px;padding:12px 5px;
+ font-weight:bold;font-size:14px;
+}
+.shortcut span{
+ display:block;font-size:23px;margin-bottom:6px;
+}
 
 .page{display:none}
 .page.active{display:block}
 
-/* Bottom navigation */
-.bottom-menu{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- height:78px;
- background:#061d15;
- border-top:1px solid #176344;
- display:flex;
- justify-content:space-around;
- align-items:center;
- z-index:20;
- padding-bottom:env(safe-area-inset-bottom);
+.section{margin:20px 12px}
+.empty{
+ text-align:center;color:#9ab9aa;padding:25px 10px;
 }
-
-.menu-item{
- flex:1;
- height:75px;
- border:0;
- background:none;
- color:#35f59b;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- gap:5px;
-}
-
-.menu-icon{
- width:23px;
- height:23px;
- display:grid;
- place-items:center;
-}
-.menu-icon svg{
- width:23px;
- height:23px;
- fill:none;
- stroke:currentColor;
- stroke-width:1.8;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
-
-.menu-label{
- font-size:12px;
- font-weight:600;
- line-height:16px;
- color:#35f59b;
- white-space:nowrap;
-}
-
-.voice-circle{
- width:62px;
- height:62px;
- margin-top:-35px;
- border-radius:50%;
- background:linear-gradient(145deg,#65ffb1,#00a95b);
- color:white;
- border:4px solid #061d15;
- box-shadow:0 5px 15px #00e87866;
- display:grid;
- place-items:center;
-}
-.voice-circle svg{width:42px;height:42px}
-.voice-nav .menu-label{color:#35f59b}
-
-.modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:18px}
-.modal-box{background:linear-gradient(145deg,#124632,#061c14);border:1px solid #16875a;border-radius:20px;padding:22px;width:100%;max-width:400px;box-shadow:0 12px 35px #000}
-.modal-box h2{margin-bottom:18px}
-input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;border:1px solid #277357;border-radius:10px;font-size:16px}
-.primary{width:100%;padding:14px;background:linear-gradient(145deg,#37ffa0,#00b960);color:#002b19;border:0;border-radius:12px;font-size:16px;font-weight:bold;margin-top:8px}
-.cancel{width:100%;padding:12px;background:#23443a;color:white;border:0;border-radius:12px;margin-top:9px}
-
-.room-screen{padding:15px}
-.room-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
-.back{background:none;color:white;border:0;font-size:28px}
-.room-stage{text-align:center;background:radial-gradient(circle,#126345,#061d17);padding:28px 10px;border-radius:20px;border:1px solid #176d49}
-.host-avatar{width:110px;height:110px;margin:auto;border:4px solid #00e878;border-radius:50%;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,#1a8b5a,#073a27);box-shadow:0 0 20px #00e87888}
-.room-stage h2{margin-top:15px}
-.room-stage p{color:#a7c9b9;margin-top:8px}
-
-.members{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;margin:22px 0;text-align:center}
-.member-avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(145deg,#219c69,#075035);display:grid;place-items:center;margin:0 auto 8px;font-size:26px}
-.member{font-size:12px;color:#d9eee5}
-
-.chat-box{background:#0a251e;border-radius:15px;padding:12px;margin-top:15px;border:1px solid #174c37}
-.messages{height:130px;overflow:auto}
-.message{background:linear-gradient(145deg,#29483b,#1b332a);padding:10px 12px;border-radius:12px;margin:7px 0;font-size:13px;overflow-wrap:anywhere}
-.chat-input{display:flex;gap:7px;margin-top:10px}
-.chat-input input{margin:0;min-width:0}
-.chat-input button{border:0;background:linear-gradient(145deg,#3dffa1,#00a95b);border-radius:10px;padding:0 16px;font-size:22px}
-
-.controls{display:flex;justify-content:space-around;gap:5px;margin-top:22px}
-.control{text-align:center;flex:1}
-.control button{width:53px;height:53px;border-radius:50%;border:0;background:linear-gradient(145deg,#3dffa1,#00a95b);color:#00301c;font-size:23px;box-shadow:0 5px 0 #006139}
-.control button.off,.control button.leave{background:linear-gradient(145deg,#ff7588,#d50032);color:white}
-.control p{font-size:12px;margin-top:9px;color:#c4dacf}
 
 .profile-page{text-align:center;padding:35px 15px}
-.profile-page .avatar{margin:18px auto;width:95px;height:95px}
-.empty{text-align:center;color:#9ab9aa;padding:25px 10px}
+.avatar{
+ width:95px;height:95px;border-radius:50%;
+ background:linear-gradient(145deg,#20ff9a,#087445);
+ border:3px solid #00f58a;
+ display:grid;place-items:center;
+ font-size:35px;color:#003b24;margin:18px auto;
+}
+.profile-page p{
+ color:#9ab9aa;margin:10px;
+}
+
+.bottom-menu{
+ position:fixed;bottom:0;left:0;right:0;
+ height:78px;background:#061d15;
+ border-top:1px solid #176344;
+ display:flex;justify-content:space-around;
+ align-items:center;z-index:20;
+ padding-bottom:env(safe-area-inset-bottom);
+}
+.menu-item{
+ flex:1;height:75px;border:0;background:none;
+ color:#35f59b;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;gap:5px;
+}
+.menu-icon{
+ width:23px;height:23px;
+ display:grid;place-items:center;
+}
+.menu-icon svg{
+ width:23px;height:23px;fill:none;
+ stroke:currentColor;stroke-width:1.8;
+ stroke-linecap:round;stroke-linejoin:round;
+}
+.menu-label{
+ font-size:12px;font-weight:600;
+ line-height:16px;color:#35f59b;
+ white-space:nowrap;
+}
+.voice-circle{
+ width:62px;height:62px;margin-top:-35px;
+ border-radius:50%;
+ background:linear-gradient(145deg,#65ffb1,#00a95b);
+ color:white;border:4px solid #061d15;
+ box-shadow:0 5px 15px #00e87866;
+ display:grid;place-items:center;
+}
+.voice-circle svg{width:42px;height:42px}
+
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#000c;z-index:30;
+ align-items:center;justify-content:center;padding:18px;
+}
+.modal-box{
+ background:linear-gradient(145deg,#124632,#061c14);
+ border:1px solid #16875a;border-radius:20px;
+ padding:22px;width:100%;max-width:400px;
+ box-shadow:0 12px 35px #000;
+}
+.modal-box h2{margin-bottom:18px}
+input{
+ width:100%;padding:14px;margin:8px 0 15px;
+ background:#061d17;color:white;
+ border:1px solid #277357;border-radius:10px;
+ font-size:16px;
+}
+.primary{
+ width:100%;padding:14px;
+ background:linear-gradient(145deg,#37ffa0,#00b960);
+ color:#002b19;border:0;border-radius:12px;
+ font-size:16px;font-weight:bold;margin-top:8px;
+}
+.cancel{
+ width:100%;padding:12px;background:#23443a;
+ color:white;border:0;border-radius:12px;margin-top:9px;
+}
+
+.room-screen{padding:15px}
+.room-head{
+ display:flex;align-items:center;gap:12px;
+ margin-bottom:20px;
+}
+.back{background:none;color:white;border:0;font-size:28px}
+.room-stage{
+ text-align:center;
+ background:radial-gradient(circle,#126345,#061d17);
+ padding:28px 10px;border-radius:20px;
+ border:1px solid #176d49;
+}
+.host-avatar{
+ width:110px;height:110px;margin:auto;
+ border:4px solid #00e878;border-radius:50%;
+ display:grid;place-items:center;font-size:48px;
+ background:linear-gradient(145deg,#1a8b5a,#073a27);
+ box-shadow:0 0 20px #00e87888;
+}
+.room-stage h2{margin-top:15px}
+.room-stage p{color:#a7c9b9;margin-top:8px}
+.members{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:18px 8px;margin:22px 0;text-align:center;
+}
+.member-avatar{
+ width:58px;height:58px;border-radius:50%;
+ background:linear-gradient(145deg,#219c69,#075035);
+ display:grid;place-items:center;
+ margin:0 auto 8px;font-size:26px;
+}
+.member{font-size:12px;color:#d9eee5}
+.chat-box{
+ background:#0a251e;border-radius:15px;
+ padding:12px;margin-top:15px;border:1px solid #174c37;
+}
+.messages{height:130px;overflow:auto}
+.message{
+ background:linear-gradient(145deg,#29483b,#1b332a);
+ padding:10px 12px;border-radius:12px;
+ margin:7px 0;font-size:13px;overflow-wrap:anywhere;
+}
+.chat-input{display:flex;gap:7px;margin-top:10px}
+.chat-input input{margin:0;min-width:0}
+.chat-input button{
+ border:0;background:linear-gradient(145deg,#3dffa1,#00a95b);
+ border-radius:10px;padding:0 16px;font-size:22px;
+}
+.controls{
+ display:flex;justify-content:space-around;
+ gap:5px;margin-top:22px;
+}
+.control{text-align:center;flex:1}
+.control button{
+ width:53px;height:53px;border-radius:50%;
+ border:0;background:linear-gradient(145deg,#3dffa1,#00a95b);
+ color:#00301c;font-size:23px;
+ box-shadow:0 5px 0 #006139;
+}
+.control button.off,.control button.leave{
+ background:linear-gradient(145deg,#ff7588,#d50032);
+ color:white;
+}
+.control p{font-size:12px;margin-top:9px;color:#c4dacf}
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="top">
+ <div class="new-top">
+
+  <button class="menu-dots"
+   onclick="toggleMenu()">⋮</button>
+
   <div class="logo">BD <span>VOICE CLUB</span></div>
-  <div class="head-icons">
-   <button onclick="alert('Notifications coming soon')">♧</button>
-   <button onclick="showPage('profile')">⚙</button>
+
+  <div class="diamond">
+   <span class="diamond-icon">💎</span>
+   <span id="diamondBalance">0</span>
   </div>
+
  </div>
- <div class="tag">TALK • MEET • CONNECT</div>
+
+ <div class="home-shortcuts">
+
+  <button class="shortcut"
+   onclick="showPage('chats')">
+   <span>📡</span>
+   Live Club
+  </button>
+
+  <button class="shortcut"
+   onclick="showPage('leaderboard')">
+   <span>🏆</span>
+   Leaderboard
+  </button>
+
+ </div>
 </header>
 
+<!-- Home -->
 <main id="home" class="page active">
-
- <div class="profile">
-  <div class="avatar">👨</div>
-  <div class="profile-info">
-   <h3 id="displayName">Shohag Khan</h3>
-   <p>UID: 1569237</p>
-   <p class="online">● Online</p>
-  </div>
-  <span class="icon3d">❯</span>
- </div>
-
- <div class="actions">
-  <button class="action create" onclick="openModal('createModal')">
-   <span class="icon3d">➕</span>Create Room
-  </button>
-  <button class="action join" onclick="openModal('joinModal')">
-   <span class="icon3d">🚪</span>Join Room
-  </button>
-  <button class="action group" onclick="showPage('chats')">
-   <span class="icon3d">👥</span>Group Chat
-  </button>
- </div>
-
- <section class="section">
-  <div class="section-title">
-   <h3>🔥 Hot Voice Rooms</h3>
-   <span>See All ❯</span>
-  </div>
-
-  <div id="roomList">
-   <div class="room">
-    <div class="room-icon">🎙️</div>
-    <div class="room-info">
-     <h4>Friends Voice Room</h4>
-     <p><span class="live">● Demo Room</span> · 25 Members</p>
-    </div>
-    <button class="small-btn" onclick="joinRoom('Friends Voice Room')">Join</button>
-   </div>
-
-   <div class="room">
-    <div class="room-icon">🎧</div>
-    <div class="room-info">
-     <h4>BD Friend Circle</h4>
-     <p><span class="live">● Demo Room</span> · 12 Members</p>
-    </div>
-    <button class="small-btn" onclick="joinRoom('BD Friend Circle')">Join</button>
-   </div>
-
-   <div class="room">
-    <div class="room-icon">🌍</div>
-    <div class="room-info">
-     <h4>Bangladesh Voice Club</h4>
-     <p><span class="live">● Demo Room</span> · 20 Members</p>
-    </div>
-    <button class="small-btn" onclick="joinRoom('Bangladesh Voice Club')">Join</button>
-   </div>
-  </div>
- </section>
 </main>
 
+<!-- Live Club -->
 <section id="chats" class="page section">
- <h2>💬 Group Chat</h2>
- <div class="empty">এখনো কোনো চ্যাট নেই।</div>
+ <h2>📡 Live Club</h2>
+ <div class="empty">এখনো কোনো Live Club নেই।</div>
 </section>
 
+<!-- Leaderboard -->
+<section id="leaderboard" class="page section">
+ <h2>🏆 Leaderboard</h2>
+ <div class="empty">No rankings available yet.</div>
+</section>
+
+<!-- Profile -->
 <section id="profile" class="page profile-page">
  <h2>My Profile</h2>
  <div class="avatar">👨</div>
  <h2 id="profileName">Shohag Khan</h2>
- <p style="color:#9ab9aa;margin:10px">UID: 1569237</p>
- <button class="primary" onclick="editName()">✏️ Edit Profile Name</button>
+ <p>UID: 1569237</p>
+ <button class="primary" onclick="editName()">
+  ✏️ Edit Profile Name
+ </button>
 </section>
 
+<!-- Voice Room -->
 <section id="roomPage" class="page room-screen">
+
  <div class="room-head">
   <button class="back" onclick="showPage('home')">←</button>
   <div>
    <h3 id="roomTitle">Voice Room</h3>
-   <small class="live">● Demo Room</small>
+   <small style="color:#00e878">● Demo Room</small>
   </div>
  </div>
 
@@ -260,15 +285,19 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
   <p>Host · Demo Room</p>
  </div>
 
- <div class="section-title" style="margin-top:20px">
+ <div class="section">
   <h3>👥 Members</h3>
-  <span>3 Members</span>
- </div>
-
- <div class="members">
-  <div class="member"><div class="member-avatar">👨</div>You 🎤</div>
-  <div class="member"><div class="member-avatar">👩</div>Guest</div>
-  <div class="member"><div class="member-avatar">👨</div>Guest</div>
+  <div class="members">
+   <div class="member">
+    <div class="member-avatar">👨</div>You 🎤
+   </div>
+   <div class="member">
+    <div class="member-avatar">👩</div>Guest
+   </div>
+   <div class="member">
+    <div class="member-avatar">👨</div>Guest
+   </div>
+  </div>
  </div>
 
  <div class="chat-box">
@@ -300,12 +329,14 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
    <p>Leave</p>
   </div>
  </div>
+
 </section>
 
-<!-- Three-item bottom menu -->
+<!-- Bottom Navigation -->
 <nav class="bottom-menu">
 
- <button class="menu-item active" onclick="showPage('home',this)">
+ <button class="menu-item active"
+ onclick="showPage('home',this)">
   <span class="menu-icon">
    <svg viewBox="0 0 24 24">
     <path d="M3 11L12 3L21 11V21H14V15H10V21H3Z"/>
@@ -314,7 +345,8 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
   <span class="menu-label">Home</span>
  </button>
 
- <button class="menu-item voice-nav" onclick="openModal('createModal')">
+ <button class="menu-item voice-nav"
+ onclick="openModal('createModal')">
   <span class="voice-circle">
    <svg viewBox="0 0 64 64">
     <path d="M10 14 Q10 9 16 9 H48 Q54 9 54 15 V39 Q54 45 48 45 H31 L18 55 V45 H16 Q10 45 10 39Z" fill="currentColor"/>
@@ -326,7 +358,8 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
   <span class="menu-label">Voice Club</span>
  </button>
 
- <button class="menu-item" onclick="showPage('profile',this)">
+ <button class="menu-item"
+ onclick="showPage('profile',this)">
   <span class="menu-icon">
    <svg viewBox="0 0 24 24">
     <circle cx="12" cy="8" r="4"/>
@@ -349,38 +382,40 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
  </div>
 </div>
 
-<!-- Join Room Modal -->
-<div class="modal" id="joinModal">
- <div class="modal-box">
-  <h2>🚪 Join Voice Room</h2>
-  <label>Room Name</label>
-  <input id="joinRoomName" placeholder="Enter room name">
-  <button class="primary" onclick="joinTypedRoom()">Join Room</button>
-  <button class="cancel" onclick="closeModal('joinModal')">Cancel</button>
- </div>
-</div>
-
 <script>
+
 function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
  const page=document.getElementById(id);
  if(page)page.classList.add('active');
 
- document.querySelectorAll('.bottom-menu .menu-item').forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll('.bottom-menu .menu-item')
+ .forEach(b=>b.classList.remove('active'));
 
  if(button){
   button.classList.add('active');
  }else if(id==='home'){
-  document.querySelector('.bottom-menu .menu-item:first-child').classList.add('active');
+  document.querySelector('.bottom-menu .menu-item:first-child')
+  .classList.add('active');
  }else if(id==='profile'){
-  document.querySelector('.bottom-menu .menu-item:last-child').classList.add('active');
+  document.querySelector('.bottom-menu .menu-item:last-child')
+  .classList.add('active');
  }
+
  window.scrollTo(0,0);
+}
+
+function toggleMenu(){
+ alert('Menu coming soon');
 }
 
 function openModal(id){
  document.getElementById(id).style.display='flex';
 }
+
 function closeModal(id){
  document.getElementById(id).style.display='none';
 }
@@ -388,54 +423,29 @@ function closeModal(id){
 function joinRoom(name){
  document.getElementById('roomTitle').textContent=name;
  document.getElementById('hostName').textContent=name+' Host';
- document.getElementById('messages').innerHTML='<div class="message">Welcome to '+escapeHTML(name)+'!</div>';
+
+ document.getElementById('messages').innerHTML=
+ '<div class="message">Welcome to '+escapeHTML(name)+'!</div>';
+
  document.getElementById('micBtn').classList.remove('off');
  document.getElementById('speakerBtn').classList.remove('off');
+
  document.getElementById('micBtn').nextElementSibling.textContent='Mic On';
  document.getElementById('speakerBtn').nextElementSibling.textContent='Speaker On';
+
  showPage('roomPage');
 }
 
 function createRoom(){
  let name=document.getElementById('newRoomName').value.trim();
- if(!name){alert('রুমের নাম লিখুন');return;}
 
- let card=document.createElement('div');
- card.className='room';
-
- let icon=document.createElement('div');
- icon.className='room-icon';
- icon.textContent='🎙️';
-
- let info=document.createElement('div');
- info.className='room-info';
-
- let title=document.createElement('h4');
- title.textContent=name;
-
- let detail=document.createElement('p');
- detail.innerHTML='<span class="live">● Demo Room</span> · New Room';
-
- info.append(title,detail);
-
- let btn=document.createElement('button');
- btn.className='small-btn';
- btn.textContent='Join';
- btn.onclick=()=>joinRoom(name);
-
- card.append(icon,info,btn);
- document.getElementById('roomList').prepend(card);
+ if(!name){
+  alert('রুমের নাম লিখুন');
+  return;
+ }
 
  document.getElementById('newRoomName').value='';
  closeModal('createModal');
- joinRoom(name);
-}
-
-function joinTypedRoom(){
- let name=document.getElementById('joinRoomName').value.trim();
- if(!name){alert('রুমের নাম লিখুন');return;}
- document.getElementById('joinRoomName').value='';
- closeModal('joinModal');
  joinRoom(name);
 }
 
@@ -444,9 +454,11 @@ function toggleControl(id){
  btn.classList.toggle('off');
 
  if(id==='micBtn'){
-  btn.nextElementSibling.textContent=btn.classList.contains('off')?'Mic Off':'Mic On';
+  btn.nextElementSibling.textContent=
+  btn.classList.contains('off')?'Mic Off':'Mic On';
  }else{
-  btn.nextElementSibling.textContent=btn.classList.contains('off')?'Speaker Off':'Speaker On';
+  btn.nextElementSibling.textContent=
+  btn.classList.contains('off')?'Speaker Off':'Speaker On';
  }
 }
 
@@ -468,9 +480,7 @@ function editName(){
  let name=prompt('আপনার নাম লিখুন');
  if(!name||!name.trim())return;
 
- document.getElementById('displayName').textContent=name.trim();
  document.getElementById('profileName').textContent=name.trim();
- document.getElementById('hostName').textContent=name.trim();
 }
 
 function escapeHTML(s){
@@ -482,6 +492,7 @@ function escapeHTML(s){
   "'":'&#39;'
  }[c]));
 }
+
 </script>
 
 </body>
