@@ -62,6 +62,7 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
 .control button{width:53px;height:53px;border-radius:50%;border:0;background:linear-gradient(145deg,#3dffa1,#00a95b);color:#00301c;font-size:23px;box-shadow:0 5px 0 #006139}
 .control button.off,.control button.leave{background:linear-gradient(145deg,#ff7588,#d50032);color:white}
 .control p{font-size:12px;margin-top:9px;color:#c4dacf}
+
 .auth-overlay{position:fixed;inset:0;background:#04150f;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
 .auth-card{width:100%;max-width:410px;background:linear-gradient(145deg,#124632,#061c14);border:1px solid #16875a;border-radius:20px;padding:24px;box-shadow:0 12px 35px #000}
 .auth-card h1{text-align:center;font-size:25px;margin-bottom:8px}
@@ -69,6 +70,11 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
 .auth-error{min-height:20px;color:#ff9eaa;font-size:13px;margin-top:10px;text-align:center}
 .auth-hidden{display:none!important}
 .logout-btn{margin-top:12px;background:#9f1d36;color:white}
+.setup-title{text-align:center;font-size:23px;margin-bottom:8px}
+.setup-help{text-align:center;color:#a7c9b9;font-size:13px;margin-bottom:15px}
+.setup-photo{width:105px;height:105px;border-radius:50%;object-fit:cover;border:3px solid #00f58a;display:block;margin:15px auto;background:#103d2c}
+.photo-label{display:block;text-align:center;padding:12px;background:#174d37;border-radius:10px;margin:10px 0;color:#fff}
+.setup-label{display:block;color:#b9d9c9;font-size:14px;margin-top:12px}
 </style>
 </head>
 
@@ -111,7 +117,7 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
  <div id="defaultAvatar" class="avatar">👨</div>
  <h2 id="profileName">Member</h2>
  <p id="profileUid">Google account</p>
- <button class="primary" onclick="editName()">✏️ Edit Profile Name</button>
+ <button class="primary" onclick="editProfile()">✏️ Edit Profile</button>
  <button class="primary logout-btn" onclick="logoutUser()">Log Out</button>
 </section>
 
@@ -211,8 +217,10 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
  </div>
 </div>
 
+<!-- LOGIN AND PROFILE SETUP -->
 <div class="auth-overlay" id="authOverlay">
- <div class="auth-card">
+
+ <div class="auth-card" id="loginPanel">
   <h1>BD <span style="color:#00ed80">VOICE CLUB</span></h1>
   <p class="auth-sub">আপনার Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন</p>
   <button class="primary" id="googleLoginBtn" onclick="googleLogin()">🌐 Continue with Google</button>
@@ -221,6 +229,24 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
    একবার লগইন করলে পরেরবার স্বয়ংক্রিয়ভাবে প্রবেশ হবে।
   </p>
  </div>
+
+ <div class="auth-card auth-hidden" id="setupPanel">
+  <h2 class="setup-title" id="setupHeading">Create Your Profile</h2>
+  <p class="setup-help">আপনার নাম ও প্রোফাইল ছবি দিন</p>
+
+  <img id="setupPreview" class="setup-photo" alt="Photo preview" src="">
+
+  <label class="photo-label" for="photoInput">📷 Select Profile Photo</label>
+  <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="previewPhoto(event)">
+
+  <label class="setup-label">আপনার নাম</label>
+  <input id="setupName" type="text" maxlength="40" placeholder="Enter your name">
+
+  <p class="auth-error" id="setupError"></p>
+  <button class="primary" id="saveProfileBtn" onclick="saveProfile()">Save Profile & Continue</button>
+  <button class="cancel auth-hidden" id="cancelEditBtn" onclick="cancelEdit()">Cancel</button>
+ </div>
+
 </div>
 
 <!-- FIREBASE GOOGLE AUTH -->
@@ -234,12 +260,11 @@ import {
  onAuthStateChanged,
  setPersistence,
  browserLocalPersistence,
- signOut,
- updateProfile
+ signOut
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+ apiKey: "AIzaSyD3inLSPyOyO1vmJPO-gY99ktzdgP58UiU",
  authDomain: "bd-top-up-7cc7b.firebaseapp.com",
  projectId: "bd-top-up-7cc7b",
  storageBucket: "bd-top-up-7cc7b.firebasestorage.app",
@@ -252,218 +277,347 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const provider = new GoogleAuthProvider();
 
-provider.setCustomParameters({
- prompt:"select_account"
-});
+provider.setCustomParameters({prompt:"select_account"});
+
+let currentUser = null;
+let selectedPhoto = "";
+let editingProfile = false;
+
+function profileKey(user){
+ return "bd_voice_profile_" + user.uid;
+}
+
+function readProfile(user){
+ try{
+  return JSON.parse(localStorage.getItem(profileKey(user)) || "null");
+ }catch(e){
+  return null;
+ }
+}
 
 function showAuthError(message){
- const el=document.getElementById('authError');
- if(el)el.textContent=message||'';
+ document.getElementById("authError").textContent = message || "";
+}
+
+function showSetup(user, profile){
+ editingProfile = false;
+ selectedPhoto = profile?.photo || user.photoURL || "";
+
+ document.getElementById("loginPanel").classList.add("auth-hidden");
+ document.getElementById("setupPanel").classList.remove("auth-hidden");
+ document.getElementById("authOverlay").classList.remove("auth-hidden");
+
+ document.getElementById("setupHeading").textContent = "Create Your Profile";
+ document.getElementById("setupName").value = profile?.name || "";
+ document.getElementById("setupPreview").src = selectedPhoto || "";
+ document.getElementById("setupError").textContent = "";
+ document.getElementById("cancelEditBtn").classList.add("auth-hidden");
+ document.getElementById("saveProfileBtn").textContent = "Save Profile & Continue";
+}
+
+function showLogin(){
+ document.getElementById("authOverlay").classList.remove("auth-hidden");
+ document.getElementById("loginPanel").classList.remove("auth-hidden");
+ document.getElementById("setupPanel").classList.add("auth-hidden");
+}
+
+function showSignedIn(user, profile){
+ currentUser = user;
+
+ document.getElementById("authOverlay").classList.add("auth-hidden");
+ document.getElementById("profileName").textContent = profile.name;
+ document.getElementById("profileUid").textContent = user.email || "Google account";
+
+ const photo = document.getElementById("profilePhoto");
+ const fallback = document.getElementById("defaultAvatar");
+
+ if(profile.photo){
+  photo.src = profile.photo;
+  photo.style.display = "block";
+  fallback.style.display = "none";
+ }else{
+  photo.removeAttribute("src");
+  photo.style.display = "none";
+  fallback.style.display = "grid";
+ }
+
+ if(typeof window.showPage === "function"){
+  window.showPage("home");
+ }
 }
 
 async function googleLogin(){
- const btn=document.getElementById('googleLoginBtn');
- btn.disabled=true;
- btn.textContent='Google খুলছে...';
- showAuthError('');
+ const btn = document.getElementById("googleLoginBtn");
+ btn.disabled = true;
+ btn.textContent = "Google খুলছে...";
+ showAuthError("");
 
  try{
   await setPersistence(auth,browserLocalPersistence);
   await signInWithPopup(auth,provider);
  }catch(error){
   console.error(error);
-  let message=error.message||'Google Login করা যায়নি।';
+  let message = error.message || "Google Login করা যায়নি।";
 
-  if(error.code==='auth/unauthorized-domain'){
-   message='Firebase Authentication Settings-এ shohagkhan017500411-wq.github.io domain যোগ করুন।';
-  }else if(error.code==='auth/popup-blocked'){
-   message='ব্রাউজারে Popup অনুমতি দিন, তারপর আবার চেষ্টা করুন।';
+  if(error.code === "auth/unauthorized-domain"){
+   message = "Firebase Authentication Settings-এ shohagkhan017500411-wq.github.io domain যোগ করুন।";
+  }else if(error.code === "auth/popup-blocked"){
+   message = "ব্রাউজারে Popup অনুমতি দিন, তারপর আবার চেষ্টা করুন।";
   }
 
   showAuthError(message);
-  btn.disabled=false;
-  btn.textContent='🌐 Continue with Google';
+  btn.disabled = false;
+  btn.textContent = "🌐 Continue with Google";
  }
 }
 
-function showSignedIn(user){
- document.getElementById('authOverlay').classList.add('auth-hidden');
+function previewPhoto(event){
+ const file = event.target.files?.[0];
+ if(!file)return;
 
- document.getElementById('profileName').textContent=
-  user.displayName||user.email||'Member';
+ if(!file.type.startsWith("image/")){
+  document.getElementById("setupError").textContent = "একটি ছবি নির্বাচন করুন।";
+  return;
+ }
 
- document.getElementById('profileUid').textContent=
-  user.email||'Google account';
+ if(file.size > 8 * 1024 * 1024){
+  document.getElementById("setupError").textContent = "ছবির সাইজ ৮ MB-এর কম হতে হবে।";
+  event.target.value = "";
+  return;
+ }
 
- const photo=document.getElementById('profilePhoto');
- const fallback=document.getElementById('defaultAvatar');
+ const reader = new FileReader();
 
- if(user.photoURL){
-  photo.src=user.photoURL;
-  photo.style.display='block';
-  fallback.style.display='none';
- }else{
-  photo.removeAttribute('src');
-  photo.style.display='none';
-  fallback.style.display='grid';
+ reader.onload = function(e){
+  const img = new Image();
+
+  img.onload = function(){
+   const canvas = document.createElement("canvas");
+   const max = 400;
+   let width = img.width;
+   let height = img.height;
+
+   if(width > height && width > max){
+    height = Math.round(height * max / width);
+    width = max;
+   }else if(height > max){
+    width = Math.round(width * max / height);
+    height = max;
+   }
+
+   canvas.width = width;
+   canvas.height = height;
+
+   const ctx = canvas.getContext("2d");
+   ctx.drawImage(img,0,0,width,height);
+
+   selectedPhoto = canvas.toDataURL("image/jpeg",0.78);
+   document.getElementById("setupPreview").src = selectedPhoto;
+   document.getElementById("setupError").textContent = "";
+  };
+
+  img.onerror = function(){
+   document.getElementById("setupError").textContent = "ছবিটি খোলা যায়নি। অন্য ছবি দিন।";
+  };
+
+  img.src = e.target.result;
+ };
+
+ reader.readAsDataURL(file);
+}
+
+function saveProfile(){
+ if(!currentUser)return;
+
+ const name = document.getElementById("setupName").value.trim();
+ const error = document.getElementById("setupError");
+
+ if(!name){
+  error.textContent = "আপনার নাম লিখুন।";
+  return;
+ }
+
+ if(!selectedPhoto){
+  error.textContent = "আপনার প্রোফাইল ছবি নির্বাচন করুন।";
+  return;
+ }
+
+ const profile = {
+  name:name,
+  photo:selectedPhoto
+ };
+
+ try{
+  localStorage.setItem(profileKey(currentUser),JSON.stringify(profile));
+  showSignedIn(currentUser,profile);
+  document.getElementById("photoInput").value = "";
+  editingProfile = false;
+ }catch(e){
+  error.textContent = "ছবি সেভ করা যায়নি। ছোট সাইজের অন্য ছবি দিন।";
  }
 }
 
-function clearSignedInProfile(){
- document.getElementById('profileName').textContent='Member';
- document.getElementById('profileUid').textContent='Google account';
+function editProfile(){
+ if(!currentUser)return;
 
- const photo=document.getElementById('profilePhoto');
- photo.removeAttribute('src');
- photo.style.display='none';
+ const profile = readProfile(currentUser);
+ if(!profile)return;
 
- document.getElementById('defaultAvatar').style.display='grid';
+ editingProfile = true;
+ showSetup(currentUser,profile);
+
+ document.getElementById("setupHeading").textContent = "Edit Your Profile";
+ document.getElementById("cancelEditBtn").classList.remove("auth-hidden");
+ document.getElementById("saveProfileBtn").textContent = "Save Changes";
+}
+
+function cancelEdit(){
+ if(!currentUser)return;
+ const profile = readProfile(currentUser);
+ if(profile)showSignedIn(currentUser,profile);
 }
 
 async function logoutUser(){
  try{
   await signOut(auth);
-  clearSignedInProfile();
-  showPage('home');
+  currentUser = null;
+  selectedPhoto = "";
 
-  document.getElementById('authOverlay').classList.remove('auth-hidden');
+  showLogin();
 
-  const btn=document.getElementById('googleLoginBtn');
-  btn.disabled=false;
-  btn.textContent='🌐 Continue with Google';
+  const btn = document.getElementById("googleLoginBtn");
+  btn.disabled = false;
+  btn.textContent = "🌐 Continue with Google";
+
+  // Saved profile is intentionally NOT deleted.
  }catch(error){
-  alert(error.message||'Logout করা যায়নি।');
- }
-}
-
-async function editName(){
- const user=auth.currentUser;
- if(!user)return;
-
- const name=prompt('আপনার নতুন নাম লিখুন');
- if(!name||!name.trim())return;
-
- try{
-  await updateProfile(user,{displayName:name.trim()});
-  showSignedIn(user);
- }catch(error){
-  alert(error.message||'নাম পরিবর্তন করা যায়নি।');
+  alert(error.message || "Logout করা যায়নি।");
  }
 }
 
 onAuthStateChanged(auth,(user)=>{
  if(user){
-  showSignedIn(user);
+  currentUser = user;
+  const profile = readProfile(user);
+
+  if(profile && profile.name && profile.photo){
+   showSignedIn(user,profile);
+  }else{
+   showSetup(user,profile);
+  }
  }else{
-  clearSignedInProfile();
-  document.getElementById('authOverlay').classList.remove('auth-hidden');
+  currentUser = null;
+  showLogin();
  }
 });
 
-window.googleLogin=googleLogin;
-window.logoutUser=logoutUser;
-window.editName=editName;
+window.googleLogin = googleLogin;
+window.logoutUser = logoutUser;
+window.previewPhoto = previewPhoto;
+window.saveProfile = saveProfile;
+window.editProfile = editProfile;
+window.cancelEdit = cancelEdit;
 </script>
 
 <script>
 function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>{
-  p.classList.remove('active');
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
  });
 
- const page=document.getElementById(id);
- if(page)page.classList.add('active');
+ const page = document.getElementById(id);
+ if(page)page.classList.add("active");
 
- document.querySelectorAll('.bottom-menu .menu-item')
- .forEach(b=>b.classList.remove('active'));
+ document.querySelectorAll(".bottom-menu .menu-item")
+ .forEach(b=>b.classList.remove("active"));
 
  if(button){
-  button.classList.add('active');
- }else if(id==='home'){
-  document.querySelector('.bottom-menu .menu-item:first-child').classList.add('active');
- }else if(id==='profile'){
-  document.querySelector('.bottom-menu .menu-item:last-child').classList.add('active');
+  button.classList.add("active");
+ }else if(id === "home"){
+  document.querySelector(".bottom-menu .menu-item:first-child").classList.add("active");
+ }else if(id === "profile"){
+  document.querySelector(".bottom-menu .menu-item:last-child").classList.add("active");
  }
 
  window.scrollTo(0,0);
 }
 
 function toggleMenu(){
- alert('Menu coming soon');
+ alert("Menu coming soon");
 }
 
 function openModal(id){
- document.getElementById(id).style.display='flex';
+ document.getElementById(id).style.display = "flex";
 }
 
 function closeModal(id){
- document.getElementById(id).style.display='none';
+ document.getElementById(id).style.display = "none";
 }
 
 function joinRoom(name){
- document.getElementById('roomTitle').textContent=name;
- document.getElementById('hostName').textContent=name+' Host';
+ document.getElementById("roomTitle").textContent = name;
+ document.getElementById("hostName").textContent = name + " Host";
 
- document.getElementById('messages').innerHTML=
+ document.getElementById("messages").innerHTML =
  '<div class="message">Welcome to '+escapeHTML(name)+'!</div>';
 
- document.getElementById('micBtn').classList.remove('off');
- document.getElementById('speakerBtn').classList.remove('off');
+ document.getElementById("micBtn").classList.remove("off");
+ document.getElementById("speakerBtn").classList.remove("off");
 
- document.getElementById('micBtn').nextElementSibling.textContent='Mic On';
- document.getElementById('speakerBtn').nextElementSibling.textContent='Speaker On';
+ document.getElementById("micBtn").nextElementSibling.textContent = "Mic On";
+ document.getElementById("speakerBtn").nextElementSibling.textContent = "Speaker On";
 
- showPage('roomPage');
+ showPage("roomPage");
 }
 
 function createRoom(){
- let name=document.getElementById('newRoomName').value.trim();
+ let name = document.getElementById("newRoomName").value.trim();
 
  if(!name){
-  alert('রুমের নাম লিখুন');
+  alert("রুমের নাম লিখুন");
   return;
  }
 
- document.getElementById('newRoomName').value='';
- closeModal('createModal');
+ document.getElementById("newRoomName").value = "";
+ closeModal("createModal");
  joinRoom(name);
 }
 
 function toggleControl(id){
- let btn=document.getElementById(id);
- btn.classList.toggle('off');
+ let btn = document.getElementById(id);
+ btn.classList.toggle("off");
 
- if(id==='micBtn'){
-  btn.nextElementSibling.textContent=
-   btn.classList.contains('off')?'Mic Off':'Mic On';
+ if(id === "micBtn"){
+  btn.nextElementSibling.textContent =
+   btn.classList.contains("off") ? "Mic Off" : "Mic On";
  }else{
-  btn.nextElementSibling.textContent=
-   btn.classList.contains('off')?'Speaker Off':'Speaker On';
+  btn.nextElementSibling.textContent =
+   btn.classList.contains("off") ? "Speaker Off" : "Speaker On";
  }
 }
 
 function sendMessage(){
- let input=document.getElementById('chatText');
- let value=input.value.trim();
+ let input = document.getElementById("chatText");
+ let value = input.value.trim();
 
  if(!value)return;
 
- let msg=document.createElement('div');
- msg.className='message';
- msg.textContent='You: '+value;
+ let msg = document.createElement("div");
+ msg.className = "message";
+ msg.textContent = "You: " + value;
 
- document.getElementById('messages').appendChild(msg);
- input.value='';
- document.getElementById('messages').scrollTop=99999;
+ document.getElementById("messages").appendChild(msg);
+ input.value = "";
+ document.getElementById("messages").scrollTop = 99999;
 }
 
 function escapeHTML(s){
  return s.replace(/[&<>"']/g,c=>({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 </script>
