@@ -52,8 +52,7 @@ header{
  overflow:hidden;
  border-radius:20px;
  border:1px solid #6875d9;
- background:
- radial-gradient(ellipse at 50% 65%,#5262c9,#17245d 55%,#080f2a);
+ background:radial-gradient(ellipse at 50% 65%,#5262c9,#17245d 55%,#080f2a);
  box-shadow:inset 0 0 40px #7b65ff55;
 }
 
@@ -161,6 +160,38 @@ header{
  font-size:11px;
 }
 
+/* Bottom navigation */
+.bottom-nav{
+ flex:0 0 66px;
+ height:66px;
+ display:flex;
+ align-items:center;
+ justify-content:space-around;
+ background:#0b1230;
+ border-top:1px solid #5146a8;
+ padding-bottom:env(safe-area-inset-bottom);
+}
+.bottom-nav a{
+ flex:1;
+ height:100%;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:4px;
+ color:#aeb9e9;
+ text-decoration:none;
+ font-size:12px;
+ font-weight:bold;
+}
+.bottom-nav a span{
+ font-size:22px;
+}
+.bottom-nav a.active{
+ color:#ffe36c;
+ text-shadow:0 0 10px #ffb52e;
+}
+
 @media(max-width:380px){
  .lobby-buttons button{
   padding:9px 5px;
@@ -217,6 +248,21 @@ header{
  </div>
 
 </section>
+
+<nav class="bottom-nav">
+ <a href="index.html">
+  <span>🏠</span>
+  Home
+ </a>
+ <a href="index.html">
+  <span>🎧</span>
+  Voice Club
+ </a>
+ <a href="profile.html" class="active">
+  <span>👤</span>
+  Profile
+ </a>
+</nav>
 
 <script type="module">
 import {initializeApp,getApps}
