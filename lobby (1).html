@@ -1,82 +1,630 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#071a20"><title>BD ISLAND</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#071a20">
+<title>BD ISLAND — Open World</title>
 <style>
-*{box-sizing:border-box}html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;background:#071a20;font-family:Arial;color:white;touch-action:none}canvas{display:block}
+*{box-sizing:border-box}
+html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;background:#071a20;font-family:Arial;color:white;touch-action:none}
+canvas{display:block}
 #top{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none;font-weight:bold;text-shadow:0 2px 8px #000}
 #diamonds{background:#07151dcc;border:1px solid #ffffff55;border-radius:22px;padding:8px 13px}
 #hint{position:fixed;top:54px;left:12px;background:#07151dcc;padding:8px;border-radius:8px;font-size:11px}
-#joy{position:fixed;left:22px;bottom:30px;width:124px;height:124px;border:2px solid #ffffff77;background:#ffffff1c;border-radius:50%;touch-action:none}
+#joy{position:fixed;left:22px;bottom:25px;width:124px;height:124px;border:2px solid #ffffff77;background:#ffffff1c;border-radius:50%;touch-action:none}
 #knob{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:#d7f1e8bb;border:2px solid white}
-#buttons{position:fixed;right:18px;bottom:38px;display:grid;gap:10px}
+#buttons{position:fixed;right:18px;bottom:30px;display:grid;gap:9px}
 button{width:58px;height:58px;border-radius:50%;border:1px solid #ffffff77;background:#07151ddd;color:white;font-weight:bold}
 #loading{position:fixed;inset:0;display:grid;place-items:center;background:#071a20;z-index:5;text-align:center;font-weight:bold;letter-spacing:2px}
 #loading small{display:block;font-weight:normal;letter-spacing:0;margin-top:10px;color:#b7d0c8}
-</style></head>
+#maplabel{position:fixed;left:50%;top:13px;transform:translateX(-50%);font-size:10px;letter-spacing:2px;color:#e5f6e9;text-shadow:0 2px 6px #000;pointer-events:none}
+</style>
+</head>
 <body>
-<div id="game"></div><div id="loading">BD ISLAND<small>BUILDING OPEN WORLD…</small></div>
+<div id="game"></div>
+<div id="loading">BD ISLAND<small>LOADING EXPANDED WORLD…</small></div>
 <div id="top"><div>👑 BD ISLAND</div><div id="diamonds">💎 0</div></div>
+<div id="maplabel">OPEN WORLD • EXPANSION 01</div>
 <div id="hint">DRAG SCREEN TO LOOK · JOYSTICK TO WALK</div>
 <div id="joy"><div id="knob"></div></div>
-<div id="buttons"><button id="jump">JUMP</button><button id="reset">RESET</button></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<div id="buttons">
+<button id="jump">JUMP</button>
+<button id="run">RUN</button>
+<button id="reset">RESET</button>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+</script>
+
 <script type="module">
 import * as THREE from 'three';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x8bc5d0);scene.fog=new THREE.Fog(0x8bc5d0,900,5200);
-const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,12000);
-const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x91cbd8);
+scene.fog=new THREE.Fog(0x91cbd8,1250,6200);
+
+const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,14000);
+const renderer=new THREE.WebGLRenderer({
+ antialias:false,
+ powerPreference:'high-performance'
+});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
 document.querySelector('#game').appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xcceeff,0x34452b,2));
-const sun=new THREE.DirectionalLight(0xffedc7,2);sun.position.set(-700,1200,500);scene.add(sun);
-function hash(x,z){let n=Math.sin(x*127.1+z*311.7)*43758.5453;return n-Math.floor(n)}
-function noise(x,z){let ix=Math.floor(x),iz=Math.floor(z),fx=x-ix,fz=z-iz;fx=fx*fx*(3-2*fx);fz=fz*fz*(3-2*fz);let a=hash(ix,iz),b=hash(ix+1,iz),c=hash(ix,iz+1),d=hash(ix+1,iz+1);return(a+(b-a)*fx)*(1-fz)+(c+(d-c)*fx)*fz}
-function fbm(x,z){let v=0,a=.55,f=1;for(let i=0;i<5;i++){v+=noise(x*f,z*f)*a;a*=.5;f*=2.03}return v}
-function terrainHeight(x,z){let n=fbm(x*.00075+13,z*.00075-4),d=fbm(x*.0025,z*.0025),ridge=Math.pow(Math.max(0,1-Math.abs(fbm(x*.00048+80,z*.00048+20)*2-1)),2);let zone=Math.max(0,1-Math.abs(x+950)/1500)*Math.max(0,1-Math.abs(z-850)/1900);let h=(n-.43)*210+d*38+ridge*zone*620+Math.max(0,fbm(x*.0011-22,z*.0011+6)-.55)*180;h-=Math.max(0,(Math.max(Math.abs(x),Math.abs(z))-2450)*.12);return h-5}
-const size=6000,segments=220,geo=new THREE.PlaneGeometry(size,size,segments,segments);geo.rotateX(-Math.PI/2);
-const p=geo.attributes.position,cols=[],low=new THREE.Color(0x536d35),green=new THREE.Color(0x638b43),stone=new THREE.Color(0x777b70),snow=new THREE.Color(0xc7d0cc);
-for(let i=0;i<p.count;i++){let x=p.getX(i),z=p.getZ(i),h=terrainHeight(x,z);p.setY(i,h);let c=low.clone().lerp(green,THREE.MathUtils.clamp((h+15)/90,0,1));if(h>230)c.lerp(stone,THREE.MathUtils.clamp((h-230)/360,0,1));if(h>650)c.lerp(snow,THREE.MathUtils.clamp((h-650)/180,0,.8));cols.push(c.r,c.g,c.b)}
-geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geo.computeVertexNormals();
-scene.add(new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1})));
-const sea=new THREE.Mesh(new THREE.PlaneGeometry(14000,14000),new THREE.MeshStandardMaterial({color:0x12627b,roughness:.4}));sea.rotation.x=-Math.PI/2;sea.position.y=-18;scene.add(sea);
-// Efficient instanced jungle.
-const count=1250,trGeo=new THREE.CylinderGeometry(1.2,1.8,15,5),leafGeo=new THREE.ConeGeometry(10,32,6);
-const trunks=new THREE.InstancedMesh(trGeo,new THREE.MeshStandardMaterial({color:0x59432b}),count);
-const crowns=new THREE.InstancedMesh(leafGeo,new THREE.MeshStandardMaterial({color:0x245b36,roughness:1}),count);
-const dummy=new THREE.Object3D();let used=0,seed=9;function rnd(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
-for(let i=0;i<count*3&&used<count;i++){let x=(rnd()-.5)*5000,z=(rnd()-.5)*5000;if(Math.abs(x)<240&&Math.abs(z)<240)continue;let y=terrainHeight(x,z);if(y<8||y>420)continue;if(Math.abs(x-450)<260&&Math.abs(z+180)<230)continue;let s=.65+rnd()*.85;dummy.position.set(x,y+7*s,z);dummy.scale.set(s,s,s);dummy.rotation.y=rnd()*6.28;dummy.updateMatrix();trunks.setMatrixAt(used,dummy.matrix);dummy.position.set(x,y+27*s,z);dummy.scale.set(s*1.35,s*1.25,s*1.35);dummy.updateMatrix();crowns.setMatrixAt(used,dummy.matrix);used++}
-trunks.count=used;crowns.count=used;scene.add(trunks,crowns);
-// Town buildings.
-const wallMats=[0x9b7650,0xb7a17b,0x788c85,0xc2b7a0].map(c=>new THREE.MeshStandardMaterial({color:c}));
-const roofMat=new THREE.MeshStandardMaterial({color:0x593b2d});
-function house(x,z,s=1,v=0){let y=terrainHeight(x,z);if(y<0)return;let b=new THREE.Mesh(new THREE.BoxGeometry(25*s,15*s,22*s),wallMats[v%4]);b.position.set(x,y+7.5*s,z);scene.add(b);let r=new THREE.Mesh(new THREE.ConeGeometry(19*s,12*s,4),roofMat);r.rotation.y=Math.PI/4;r.position.set(x,y+20*s,z);scene.add(r)}
-for(let i=0;i<24;i++)house(450+(i%6)*62-155,-180+Math.floor(i/6)*65-95,.8+(i%3)*.12,i%4);
-// Player character.
-const player=new THREE.Group();scene.add(player);
-const shirt=new THREE.MeshStandardMaterial({color:0x243f42}),pants=new THREE.MeshStandardMaterial({color:0x202a32}),skin=new THREE.MeshStandardMaterial({color:0xb9815d});
-let torso=new THREE.Mesh(new THREE.CapsuleGeometry(5,13,4,8),shirt);torso.position.y=19;player.add(torso);
-let head=new THREE.Mesh(new THREE.SphereGeometry(4.3,10,8),skin);head.position.y=32;player.add(head);
-for(let x of [-2.5,2.5]){let leg=new THREE.Mesh(new THREE.CapsuleGeometry(2.1,9,3,6),pants);leg.position.set(x,7,0);player.add(leg)}
-for(let x of [-7,7]){let arm=new THREE.Mesh(new THREE.CapsuleGeometry(1.8,10,3,6),shirt);arm.position.set(x,20,0);player.add(arm)}
-let px=450,pz=-200,yaw=0,pitch=-.22,vertical=0,onGround=true,mx=0,my=0;
-player.position.set(px,terrainHeight(px,pz),pz);
-function cameraFollow(){let d=105,cy=Math.cos(pitch),sy=Math.sin(pitch);let target=new THREE.Vector3(px,player.position.y+25,pz);camera.position.set(px+Math.sin(yaw)*d*cy,player.position.y+55-d*sy,pz+Math.cos(yaw)*d*cy);camera.lookAt(target)}
-// Drag anywhere outside joystick to rotate view.
-let lookId=null,lx=0,ly=0,canvas=renderer.domElement;
-canvas.addEventListener('pointerdown',e=>{if(e.clientX<165&&e.clientY>innerHeight-175)return;lookId=e.pointerId;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(e.pointerId!==lookId)return;let dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;yaw-=dx*.005;pitch=THREE.MathUtils.clamp(pitch+dy*.003,-.75,.35)});
-canvas.addEventListener('pointerup',e=>{if(e.pointerId===lookId)lookId=null});
-const joy=document.querySelector('#joy'),knob=document.querySelector('#knob');let joyId=null;
-function joyMove(e){let r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),max=39;if(len>max){dx=dx/len*max;dy=dy/len*max}knob.style.transform='translate('+dx+'px,'+dy+'px)';mx=dx/max;my=dy/max}
-joy.addEventListener('pointerdown',e=>{joyId=e.pointerId;joy.setPointerCapture(e.pointerId);joyMove(e)});joy.addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
-function endJoy(e){if(e.pointerId===joyId){joyId=null;mx=my=0;knob.style.transform='translate(0,0)'}}
-joy.addEventListener('pointerup',endJoy);joy.addEventListener('pointercancel',endJoy);
-document.querySelector('#jump').onclick=()=>{if(onGround){vertical=95;onGround=false}};
-document.querySelector('#reset').onclick=()=>{px=450;pz=-200;yaw=0;pitch=-.22;vertical=0;player.position.set(px,terrainHeight(px,pz),pz)};
+
+scene.add(new THREE.HemisphereLight(0xd9f2ff,0x35462b,2.1));
+
+const sun=new THREE.DirectionalLight(0xffe8c1,2.1);
+sun.position.set(-900,1500,700);
+scene.add(sun);
+
+function hash(x,z){
+ let n=Math.sin(x*127.1+z*311.7)*43758.5453;
+ return n-Math.floor(n);
+}
+
+function noise(x,z){
+ let ix=Math.floor(x),iz=Math.floor(z);
+ let fx=x-ix,fz=z-iz;
+ fx*=fx*(3-2*fx);
+ fz*=fz*(3-2*fz);
+ let a=hash(ix,iz),b=hash(ix+1,iz);
+ let c=hash(ix,iz+1),d=hash(ix+1,iz+1);
+ return(a+(b-a)*fx)*(1-fz)+(c+(d-c)*fx)*fz;
+}
+
+function fbm(x,z){
+ let v=0,a=.55,f=1;
+ for(let i=0;i<5;i++){
+  v+=noise(x*f,z*f)*a;
+  a*=.5;
+  f*=2.03;
+ }
+ return v;
+}
+
+function heightAt(x,z){
+ const n=fbm(x*.00072+13,z*.00072-4);
+ const d=fbm(x*.0025,z*.0025);
+ const ridge=Math.pow(
+  Math.max(0,1-Math.abs(fbm(x*.00043+80,z*.00043+20)*2-1)),2
+ );
+ const mountainZone=
+  Math.max(0,1-Math.abs(x+1150)/1750)*
+  Math.max(0,1-Math.abs(z-950)/2050);
+
+ let h=(n-.43)*230+d*38+ridge*mountainZone*690;
+ h+=Math.max(0,fbm(x*.0011-22,z*.0011+6)-.55)*180;
+ h-=Math.max(0,(Math.max(Math.abs(x),Math.abs(z))-2600)*.13);
+
+ const valley=
+  Math.exp(-Math.pow((x-250)/260,2))*
+  Math.exp(-Math.pow((z+250)/1500,2));
+
+ h-=valley*90;
+ return h-5;
+}
+
+// LARGE TERRAIN
+const worldGeo=new THREE.PlaneGeometry(6200,6200,230,230);
+worldGeo.rotateX(-Math.PI/2);
+
+const pos=worldGeo.attributes.position;
+const colors=[];
+const cLow=new THREE.Color(0x526c37);
+const cGreen=new THREE.Color(0x73964a);
+const cRock=new THREE.Color(0x777b70);
+const cSnow=new THREE.Color(0xd0d7d2);
+
+for(let i=0;i<pos.count;i++){
+ let x=pos.getX(i),z=pos.getZ(i);
+ let h=heightAt(x,z);
+ pos.setY(i,h);
+
+ let c=cLow.clone().lerp(
+  cGreen,THREE.MathUtils.clamp((h+15)/100,0,1)
+ );
+
+ if(h>250)c.lerp(
+  cRock,THREE.MathUtils.clamp((h-250)/360,0,1)
+ );
+
+ if(h>700)c.lerp(
+  cSnow,THREE.MathUtils.clamp((h-700)/180,0,.8)
+ );
+
+ colors.push(c.r,c.g,c.b);
+}
+
+worldGeo.setAttribute(
+ 'color',new THREE.Float32BufferAttribute(colors,3)
+);
+worldGeo.computeVertexNormals();
+
+scene.add(new THREE.Mesh(
+ worldGeo,
+ new THREE.MeshStandardMaterial({
+  vertexColors:true,
+  roughness:1
+ })
+));
+
+// DEEP OCEAN
+const sea=new THREE.Mesh(
+ new THREE.PlaneGeometry(16000,16000),
+ new THREE.MeshStandardMaterial({
+  color:0x12647c,
+  roughness:.38
+ })
+);
+sea.rotation.x=-Math.PI/2;
+sea.position.y=-20;
+scene.add(sea);
+
+// RIVER
+const riverPts=[];
+for(let i=0;i<=80;i++){
+ let t=i/80;
+ let z=-2500+t*5000;
+ let x=250+Math.sin(t*7)*105;
+ riverPts.push(
+  new THREE.Vector3(x,heightAt(x,z)+2,z)
+ );
+}
+
+const riverCurve=new THREE.CatmullRomCurve3(riverPts);
+const riverGeo=new THREE.TubeGeometry(
+ riverCurve,180,18,6,false
+);
+const river=new THREE.Mesh(
+ riverGeo,
+ new THREE.MeshStandardMaterial({
+  color:0x278fa4,
+  roughness:.25,
+  metalness:.08
+ })
+);
+scene.add(river);
+
+// ROAD
+function roadCurve(t){
+ return{
+  x:-2350+t*4700,
+  z:280+Math.sin(t*Math.PI*2)*230
+ };
+}
+
+function nearRoad(x,z){
+ let best=1e9;
+ for(let i=0;i<=45;i++){
+  let q=roadCurve(i/45);
+  best=Math.min(best,Math.hypot(x-q.x,z-q.z));
+ }
+ return best;
+}
+
+function makeRoad(points,width=24){
+ const curve=new THREE.CatmullRomCurve3(
+  points.map(p=>new THREE.Vector3(
+   p.x,heightAt(p.x,p.z)+3,p.z
+  ))
+ );
+
+ const g=new THREE.TubeGeometry(
+  curve,Math.max(80,points.length*20),width/2,5,false
+ );
+
+ const m=new THREE.Mesh(
+  g,
+  new THREE.MeshStandardMaterial({
+   color:0x454943,
+   roughness:1
+  })
+ );
+ scene.add(m);
+}
+
+const main=[];
+for(let i=0;i<=70;i++){
+ main.push(roadCurve(i/70));
+}
+makeRoad(main,25);
+
+makeRoad([
+ {x:-1000,z:-850},
+ {x:-550,z:-600},
+ {x:-120,z:-380},
+ {x:300,z:-220},
+ {x:750,z:50},
+ {x:1200,z:520}
+],18);
+
+makeRoad([
+ {x:700,z:-1200},
+ {x:850,z:-700},
+ {x:900,z:-250},
+ {x:1050,z:250},
+ {x:1250,z:900}
+],16);
+
+// BRIDGE
+const bridge=new THREE.Mesh(
+ new THREE.BoxGeometry(210,8,42),
+ new THREE.MeshStandardMaterial({color:0x77766c,roughness:.9})
+);
+bridge.position.set(
+ 250,heightAt(250,-250)+20,-250
+);
+scene.add(bridge);
+
+for(let side of [-1,1]){
+ for(let i=0;i<7;i++){
+  let rail=new THREE.Mesh(
+   new THREE.BoxGeometry(5,13,5),
+   new THREE.MeshStandardMaterial({color:0x5a5b55})
+  );
+  rail.position.set(
+   250-90+i*30,
+   heightAt(250,-250)+30,
+   -250+side*19
+  );
+  scene.add(rail);
+ }
+}
+
+// JUNGLE
+const treeCount=1700;
+const trGeo=new THREE.CylinderGeometry(1.1,1.7,15,5);
+const leafGeo=new THREE.ConeGeometry(10,31,6);
+
+const trunks=new THREE.InstancedMesh(
+ trGeo,
+ new THREE.MeshStandardMaterial({color:0x59432b}),
+ treeCount
+);
+
+const crowns=new THREE.InstancedMesh(
+ leafGeo,
+ new THREE.MeshStandardMaterial({
+  color:0x245b36,
+  roughness:1
+ }),
+ treeCount
+);
+
+const dummy=new THREE.Object3D();
+let used=0,seed=19;
+
+function rnd(){
+ seed=(seed*1664525+1013904223)>>>0;
+ return seed/4294967296;
+}
+
+for(let i=0;i<treeCount*4&&used<treeCount;i++){
+ let x=(rnd()-.5)*5400;
+ let z=(rnd()-.5)*5400;
+
+ if(Math.abs(x)<250&&Math.abs(z)<250)continue;
+
+ let y=heightAt(x,z);
+
+ if(y<8||y>450||nearRoad(x,z)<52)continue;
+
+ let s=.65+rnd()*.95;
+
+ dummy.position.set(x,y+7*s,z);
+ dummy.scale.set(s,s,s);
+ dummy.rotation.y=rnd()*6.28;
+ dummy.updateMatrix();
+ trunks.setMatrixAt(used,dummy.matrix);
+
+ dummy.position.set(x,y+27*s,z);
+ dummy.scale.set(s*1.35,s*1.25,s*1.35);
+ dummy.updateMatrix();
+ crowns.setMatrixAt(used,dummy.matrix);
+
+ used++;
+}
+
+trunks.count=used;
+crowns.count=used;
+scene.add(trunks,crowns);
+
+// HOUSES AND VILLAGES
+const walls=[
+ 0x9b7650,0xb7a17b,0x788c85,
+ 0xc2b7a0,0x9a9a77
+].map(c=>new THREE.MeshStandardMaterial({color:c}));
+
+const roof=new THREE.MeshStandardMaterial({color:0x593b2d});
+const roofBlue=new THREE.MeshStandardMaterial({color:0x465c65});
+
+function house(x,z,s=1,v=0){
+ let y=heightAt(x,z);
+ if(y<0)return;
+
+ let b=new THREE.Mesh(
+  new THREE.BoxGeometry(25*s,15*s,22*s),
+  walls[v%walls.length]
+ );
+ b.position.set(x,y+7.5*s,z);
+ scene.add(b);
+
+ let r=new THREE.Mesh(
+  new THREE.ConeGeometry(19*s,12*s,4),
+  v%2?roofBlue:roof
+ );
+ r.rotation.y=Math.PI/4;
+ r.position.set(x,y+20*s,z);
+ scene.add(r);
+}
+
+function village(cx,cz,cols,rows,step){
+ for(let j=0;j<rows;j++){
+  for(let i=0;i<cols;i++){
+   let x=cx+(i-(cols-1)/2)*step+(j%2)*9;
+   let z=cz+(j-(rows-1)/2)*step;
+
+   if(nearRoad(x,z)>28){
+    house(x,z,.75+(i+j)%3*.14,(i+j)%5);
+   }
+  }
+ }
+}
+
+village(450,-180,7,5,58);
+village(-1050,620,6,4,70);
+village(1450,-980,5,4,75);
+
+// TOWN BUILDINGS
+for(let i=0;i<9;i++){
+ let x=470+(i%3)*90;
+ let z=-430+Math.floor(i/3)*90;
+ let y=heightAt(x,z);
+
+ let b=new THREE.Mesh(
+  new THREE.BoxGeometry(48,34+(i%3)*12,42),
+  walls[(i+1)%walls.length]
+ );
+
+ b.position.set(x,y+20,z);
+ scene.add(b);
+}
+
+// WATER TOWER
+const tower=new THREE.Mesh(
+ new THREE.CylinderGeometry(9,12,48,10),
+ new THREE.MeshStandardMaterial({color:0x9b9c92})
+);
+tower.position.set(680,heightAt(680,-80)+24,-80);
+scene.add(tower);
+
+const tank=new THREE.Mesh(
+ new THREE.CylinderGeometry(16,16,10,12),
+ new THREE.MeshStandardMaterial({color:0x567b8b})
+);
+tank.position.set(680,heightAt(680,-80)+52,-80);
+scene.add(tank);
+
+// PLAYER
+const player=new THREE.Group();
+scene.add(player);
+
+const shirt=new THREE.MeshStandardMaterial({color:0x243f42});
+const pants=new THREE.MeshStandardMaterial({color:0x202a32});
+const skin=new THREE.MeshStandardMaterial({color:0xb9815d});
+
+let torso=new THREE.Mesh(
+ new THREE.CapsuleGeometry(5,13,4,8),
+ shirt
+);
+torso.position.y=19;
+player.add(torso);
+
+let head=new THREE.Mesh(
+ new THREE.SphereGeometry(4.3,10,8),
+ skin
+);
+head.position.y=32;
+player.add(head);
+
+for(let x of [-2.5,2.5]){
+ let leg=new THREE.Mesh(
+  new THREE.CapsuleGeometry(2.1,9,3,6),
+  pants
+ );
+ leg.position.set(x,7,0);
+ player.add(leg);
+}
+
+for(let x of [-7,7]){
+ let arm=new THREE.Mesh(
+  new THREE.CapsuleGeometry(1.8,10,3,6),
+  shirt
+ );
+ arm.position.set(x,20,0);
+ player.add(arm);
+}
+
+let px=450,pz=-200;
+let yaw=0,pitch=-.22;
+let vertical=0,onGround=true;
+let mx=0,my=0,running=false;
+
+player.position.set(px,heightAt(px,pz),pz);
+
+function cameraFollow(){
+ let d=running?118:105;
+ let cy=Math.cos(pitch),sy=Math.sin(pitch);
+
+ let target=new THREE.Vector3(
+  px,player.position.y+25,pz
+ );
+
+ camera.position.set(
+  px+Math.sin(yaw)*d*cy,
+  player.position.y+55-d*sy,
+  pz+Math.cos(yaw)*d*cy
+ );
+
+ camera.lookAt(target);
+}
+
+// CAMERA TOUCH
+let lookId=null,lx=0,ly=0;
+let canvas=renderer.domElement;
+
+canvas.addEventListener('pointerdown',e=>{
+ if(e.clientX<165&&e.clientY>innerHeight-175)return;
+ lookId=e.pointerId;
+ lx=e.clientX;
+ ly=e.clientY;
+ canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener('pointermove',e=>{
+ if(e.pointerId!==lookId)return;
+
+ let dx=e.clientX-lx;
+ let dy=e.clientY-ly;
+
+ lx=e.clientX;
+ ly=e.clientY;
+
+ yaw-=dx*.005;
+ pitch=THREE.MathUtils.clamp(
+  pitch+dy*.003,-.75,.35
+ );
+});
+
+canvas.addEventListener('pointerup',e=>{
+ if(e.pointerId===lookId)lookId=null;
+});
+
+// JOYSTICK
+const joy=document.querySelector('#joy');
+const knob=document.querySelector('#knob');
+let joyId=null;
+
+function joyMove(e){
+ let r=joy.getBoundingClientRect();
+
+ let dx=e.clientX-(r.left+r.width/2);
+ let dy=e.clientY-(r.top+r.height/2);
+
+ let len=Math.hypot(dx,dy);
+ let max=39;
+
+ if(len>max){
+  dx=dx/len*max;
+  dy=dy/len*max;
+ }
+
+ knob.style.transform=
+  'translate('+dx+'px,'+dy+'px)';
+
+ mx=dx/max;
+ my=dy/max;
+}
+
+joy.addEventListener('pointerdown',e=>{
+ joyId=e.pointerId;
+ joy.setPointerCapture(e.pointerId);
+ joyMove(e);
+});
+
+joy.addEventListener('pointermove',e=>{
+ if(e.pointerId===joyId)joyMove(e);
+});
+
+function endJoy(e){
+ if(e.pointerId===joyId){
+  joyId=null;
+  mx=my=0;
+  knob.style.transform='translate(0,0)';
+ }
+}
+
+joy.addEventListener('pointerup',endJoy);
+joy.addEventListener('pointercancel',endJoy);
+
+// BUTTONS
+document.querySelector('#jump').onclick=()=>{
+ if(onGround){
+  vertical=95;
+  onGround=false;
+ }
+};
+
+document.querySelector('#run').onclick=()=>{
+ running=!running;
+ document.querySelector('#run').textContent=
+  running?'WALK':'RUN';
+};
+
+document.querySelector('#reset').onclick=()=>{
+ px=450;
+ pz=-200;
+ yaw=0;
+ pitch=-.22;
+ vertical=0;
+ player.position.set(px,heightAt(px,pz),pz);
+};
+
+// GAME LOOP
 let last=performance.now();
-function frame(now){requestAnimationFrame(frame);let dt=Math.min((now-last)/1000,.04);last=now;let f=-my,s=mx,speed=125,dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed*dt,dz=(Math.cos(yaw)*f-Math.sin(yaw)*s)*speed*dt;if(Math.abs(dx)+Math.abs(dz)>.1){px+=dx;pz+=dz;player.rotation.y=Math.atan2(dx,dz)}px=THREE.MathUtils.clamp(px,-2850,2850);pz=THREE.MathUtils.clamp(pz,-2850,2850);let ground=terrainHeight(px,pz);vertical-=240*dt;let ny=player.position.y+vertical*dt;if(ny<=ground){ny=ground;vertical=0;onGround=true}player.position.set(px,ny,pz);cameraFollow();renderer.render(scene,camera)}
-requestAnimationFrame(frame);document.querySelector('#loading').style.display='none';
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight)});
-</script></body></html>
+
+function frame(now){
+ requestAnimationFrame(frame);
+
+ let dt=Math.min((now-last)/1000,.04);
+ last=now;
+
+ let f=-my,s=mx;
+ let speed=running?205:125;
+
+ let dx=(Math.sin(yaw)*f+Math.cos(yaw)*s)*speed*dt;
+ let dz=(Math.cos(yaw)*f-Math.sin(yaw)*s)*speed*dt;
+
+ if(Math.abs(dx)+Math.abs(dz)>.1){
+  px+=dx;
+  pz+=dz;
+  player.rotation.y=Math.atan2(dx,dz);
+ }
+
+ px=THREE.MathUtils.clamp(px,-2950,2950);
+ pz=THREE.MathUtils.clamp(pz,-2950,2950);
+
+ let ground=heightAt(px,pz);
+
+ vertical-=240*dt;
+ let ny=player.position.y+vertical*dt;
+
+ if(ny<=ground){
+  ny=ground;
+  vertical=0;
+  onGround=true;
+ }
+
+ player.position.set(px,ny,pz);
+
+ cameraFollow();
+ renderer.render(scene,camera);
+}
+
+requestAnimationFrame(frame);
+document.querySelector('#loading').style.display='none';
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
