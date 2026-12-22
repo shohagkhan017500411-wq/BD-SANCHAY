@@ -9,15 +9,25 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+html,body{
+ width:100%;
+ height:100%;
+ overflow:hidden;
+}
 body{
- background:#070b20;color:white;
+ background:#070b20;
+ color:white;
  font-family:Arial,sans-serif;
- min-height:100vh;
+ height:100vh;
+ height:100dvh;
+ display:flex;
+ flex-direction:column;
 }
 button{cursor:pointer}
 
 header{
  height:58px;
+ flex:0 0 58px;
  padding:0 15px;
  display:flex;
  align-items:center;
@@ -35,10 +45,9 @@ header{
 }
 
 .game-lobby{
- margin:12px;
- height:calc(100vh - 105px);
- min-height:540px;
- max-height:750px;
+ flex:1;
+ min-height:0;
+ margin:8px;
  position:relative;
  overflow:hidden;
  border-radius:20px;
@@ -59,7 +68,7 @@ header{
 
 .lobby-city{
  position:absolute;
- bottom:100px;
+ bottom:65px;
  width:100%;
  height:160px;
  background:linear-gradient(90deg,#17265c,#354c99,#101a46,#283a83);
@@ -70,7 +79,7 @@ header{
  position:absolute;
  z-index:2;
  left:50%;
- bottom:70px;
+ bottom:38px;
  transform:translateX(-50%);
  text-align:center;
  filter:drop-shadow(0 0 18px #6b83ff);
@@ -92,7 +101,7 @@ header{
 }
 .feet i{
  width:35px;
- height:65px;
+ height:55px;
  background:linear-gradient(90deg,#070b18,#28335f);
  border-radius:8px;
 }
@@ -101,7 +110,7 @@ header{
  position:absolute;
  z-index:3;
  left:calc(50% + 95px);
- bottom:85px;
+ bottom:55px;
  font-size:60px;
  animation:pet 2s infinite ease-in-out;
 }
@@ -111,7 +120,7 @@ header{
 
 .lobby-platform{
  position:absolute;
- bottom:28px;
+ bottom:18px;
  left:50%;
  transform:translateX(-50%);
  width:260px;
@@ -124,7 +133,7 @@ header{
 .lobby-buttons{
  position:absolute;
  z-index:5;
- top:85px;
+ top:75px;
  display:grid;
  gap:10px;
 }
@@ -141,40 +150,31 @@ header{
  font-weight:bold;
 }
 
-.lobby-start{
- display:block;
- width:calc(100% - 24px);
- margin:12px;
- padding:16px;
- border:2px solid #fff0a0;
- border-radius:14px;
- background:linear-gradient(#ffe96a,#ffae00);
- color:#19102b;
- font-size:23px;
- font-weight:900;
-}
-
 .lobby-caption{
+ position:absolute;
+ z-index:6;
+ bottom:7px;
+ left:0;
+ width:100%;
  text-align:center;
  color:#bfc8ff;
- font-size:12px;
- margin:12px 0 20px;
+ font-size:11px;
 }
 
 @media(max-width:380px){
- .game-lobby{min-height:520px}
  .lobby-buttons button{
   padding:9px 5px;
   font-size:10px;
  }
  .lobby-character{
-  transform:translateX(-50%) scale(.85);
+  transform:translateX(-50%) scale(.78);
   transform-origin:bottom;
  }
  .lobby-pet{
   left:calc(50% + 70px);
   font-size:50px;
  }
+ .lobby-platform{width:210px}
 }
 </style>
 </head>
@@ -212,15 +212,11 @@ header{
  <div class="lobby-pet">🐼</div>
  <div class="lobby-platform"></div>
 
+ <div class="lobby-caption">
+  PLAY · CHAT · MAKE FRIENDS · ENJOY
+ </div>
+
 </section>
-
-<button class="lobby-start" onclick="location.href='index.html'">
- START »
-</button>
-
-<div class="lobby-caption">
- PLAY · CHAT · MAKE FRIENDS · ENJOY
-</div>
 
 <script type="module">
 import {initializeApp,getApps}
