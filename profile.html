@@ -2,248 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070b20">
 <title>BD VOICE CLUB</title>
 
 <style>
-*{
- box-sizing:border-box;
- margin:0;
- padding:0;
-}
-
-html,body{
- width:100%;
- height:100%;
- overflow:hidden;
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden}
 body{
- background:#070b20;
- color:white;
+ background:#070b20;color:white;
  font-family:Arial,sans-serif;
- height:100vh;
- height:100dvh;
- display:flex;
- flex-direction:column;
+ height:100dvh;display:flex;flex-direction:column
 }
-
 header{
- height:58px;
- flex:0 0 58px;
- padding:0 15px;
- display:flex;
- align-items:center;
- justify-content:flex-end;
- background:linear-gradient(110deg,#080e2c,#19164c);
- border-bottom:1px solid #5146a8;
+ height:55px;flex:0 0 55px;
+ display:flex;align-items:center;justify-content:flex-end;
+ padding:0 14px;background:#090f29;
+ border-bottom:1px solid #344b91
 }
-
 .diamond{
- background:#17265a;
- border:1px solid #6276e8;
- border-radius:20px;
- padding:7px 13px;
- font-size:14px;
- font-weight:bold;
+ background:#182c60;border:1px solid #6688ff;
+ border-radius:20px;padding:7px 13px;font-weight:bold
 }
-
-/* Game Lobby */
 .game-lobby{
- flex:1 1 auto;
- min-height:0;
- margin:8px;
- position:relative;
- overflow:hidden;
- border-radius:20px;
- border:1px solid #6875d9;
- background:radial-gradient(ellipse at 50% 65%,#5262c9,#17245d 55%,#080f2a);
- box-shadow:inset 0 0 40px #7b65ff55;
+ flex:1;min-height:0;margin:7px;
+ position:relative;overflow:hidden;
+ border-radius:16px;border:1px solid #536fca;
+ background:#101b45
 }
-
+#game3d{position:absolute;inset:0;width:100%;height:100%;display:block}
 .lobby-title{
- text-align:center;
- padding:18px 5px;
- color:#ffe36c;
- font-size:22px;
- font-weight:900;
- text-shadow:0 0 15px #ff9e35;
+ position:absolute;top:12px;left:0;width:100%;
+ text-align:center;z-index:5;
+ color:#ffe27a;font-size:21px;font-weight:900;
+ text-shadow:0 2px 10px #000
 }
-
-.lobby-city{
- position:absolute;
- bottom:65px;
- width:100%;
- height:160px;
- background:linear-gradient(90deg,#17265c,#354c99,#101a46,#283a83);
- clip-path:polygon(0 60%,10% 60%,10% 25%,20% 25%,20% 65%,35% 65%,35% 15%,45% 15%,45% 65%,65% 65%,65% 30%,80% 30%,80% 55%,100% 55%,100% 100%,0 100%);
-}
-
-.lobby-character{
- position:absolute;
- z-index:2;
- left:50%;
- bottom:38px;
- transform:translateX(-50%);
- text-align:center;
- filter:drop-shadow(0 0 18px #6b83ff);
-}
-
-.face{
- font-size:100px;
-}
-
-.suit{
- width:105px;
- height:115px;
- margin:-5px auto 0;
- border:2px solid #579bff;
- border-radius:35px 35px 15px 15px;
- background:linear-gradient(90deg,#080b19,#263b80,#080b19);
- box-shadow:inset 0 0 25px #247bff77;
-}
-
-.feet{
- display:flex;
- justify-content:center;
- gap:12px;
-}
-
-.feet i{
- width:35px;
- height:55px;
- background:linear-gradient(90deg,#070b18,#28335f);
- border-radius:8px;
-}
-
-.lobby-pet{
- position:absolute;
- z-index:3;
- left:calc(50% + 95px);
- bottom:55px;
- font-size:60px;
- animation:pet 2s infinite ease-in-out;
-}
-
-@keyframes pet{
- 50%{transform:translateY(-10px)}
-}
-
-.lobby-platform{
- position:absolute;
- bottom:18px;
- left:50%;
- transform:translateX(-50%);
- width:260px;
- height:65px;
- border:5px solid #56caff;
- border-radius:50%;
- box-shadow:0 0 22px #36baff;
-}
-
 .lobby-buttons{
- position:absolute;
- z-index:5;
- top:75px;
- display:grid;
- gap:10px;
+ position:absolute;top:65px;z-index:6;
+ display:grid;gap:9px
 }
-
-.left{left:8px}
-.right{right:8px}
-
+.left{left:8px}.right{right:8px}
 .lobby-buttons button{
- background:#101a43ee;
- color:white;
- border:1px solid #6473d4;
- border-radius:10px;
- padding:11px 8px;
- font-size:12px;
- font-weight:bold;
+ color:white;background:#101c43dd;
+ border:1px solid #829bff;border-radius:9px;
+ padding:10px 8px;font-size:11px;font-weight:bold;
+ box-shadow:0 3px 10px #0008
 }
-
 .lobby-caption{
- position:absolute;
- z-index:6;
- bottom:7px;
- left:0;
- width:100%;
- text-align:center;
- color:#bfc8ff;
- font-size:11px;
+ position:absolute;bottom:9px;left:0;width:100%;
+ text-align:center;z-index:5;
+ color:#fff;font-size:10px;font-weight:bold;
+ text-shadow:0 2px 6px #000
 }
-
-/* Bottom Menu */
 .bottom-nav{
  flex:0 0 calc(66px + env(safe-area-inset-bottom));
  height:calc(66px + env(safe-area-inset-bottom));
- min-height:66px;
- display:flex;
- align-items:center;
- justify-content:space-around;
- background:#0b1230;
- border-top:1px solid #5146a8;
- padding-bottom:env(safe-area-inset-bottom);
+ min-height:66px;display:flex;
+ background:#0b1230;border-top:1px solid #536fca;
+ padding-bottom:env(safe-area-inset-bottom)
 }
-
 .bottom-nav a{
- flex:1;
- height:66px;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:4px;
- color:#aeb9e9;
- text-decoration:none;
- font-size:12px;
- font-weight:bold;
+ flex:1;height:66px;display:flex;
+ flex-direction:column;align-items:center;
+ justify-content:center;gap:4px;
+ text-decoration:none;color:#b6c2ef;
+ font-size:12px;font-weight:bold
 }
-
-.bottom-nav a span{
- font-size:22px;
-}
-
-.bottom-nav a.active{
- color:#ffe36c;
- text-shadow:0 0 10px #ffb52e;
-}
-
+.bottom-nav a span{font-size:22px}
+.bottom-nav a.active{color:#ffe36c}
 @media(max-width:380px){
- .lobby-buttons button{
-  padding:9px 5px;
-  font-size:10px;
- }
-
- .lobby-character{
-  transform:translateX(-50%) scale(.78);
-  transform-origin:bottom;
- }
-
- .lobby-pet{
-  left:calc(50% + 70px);
-  font-size:50px;
- }
-
- .lobby-platform{
-  width:210px;
- }
-
- .lobby-title{
-  font-size:19px;
- }
+ .lobby-buttons button{padding:9px 5px;font-size:10px}
+ .lobby-title{font-size:19px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="diamond">💎 0</div>
-</header>
+<header><div class="diamond">💎 0</div></header>
 
 <section class="game-lobby">
+ <canvas id="game3d"></canvas>
 
  <div class="lobby-title">👑 BD VOICE CLUB</div>
 
@@ -259,47 +98,292 @@ header{
   <button onclick="alert('Settings coming soon')">⚙️ SETTINGS</button>
  </div>
 
- <div class="lobby-city"></div>
-
- <div class="lobby-character">
-  <div class="face">🥷</div>
-  <div class="suit"></div>
-  <div class="feet"><i></i><i></i></div>
- </div>
-
- <div class="lobby-pet">🐼</div>
- <div class="lobby-platform"></div>
-
  <div class="lobby-caption">
   PLAY · CHAT · MAKE FRIENDS · ENJOY
  </div>
-
 </section>
 
 <nav class="bottom-nav">
- <a href="index.html">
-  <span>🏠</span>
-  HOME
- </a>
-
- <a href="index.html">
-  <span>🎧</span>
-  VOICE CLUB
- </a>
-
- <a href="profile.html" class="active">
-  <span>👤</span>
-  PROFILE
- </a>
+ <a href="index.html"><span>🏠</span>HOME</a>
+ <a href="index.html"><span>🎧</span>VOICE CLUB</a>
+ <a href="profile.html" class="active"><span>👤</span>PROFILE</a>
 </nav>
 
 <script type="module">
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+/* Scene */
+const canvas=document.getElementById("game3d");
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x172b61);
+scene.fog=new THREE.Fog(0x172b61,12,28);
+
+const camera=new THREE.PerspectiveCamera(42,1,0.1,100);
+camera.position.set(0,3.5,9);
+camera.lookAt(0,1.5,0);
+
+const renderer=new THREE.WebGLRenderer({
+ canvas,antialias:true,alpha:false
+});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+
+/* Lights */
+scene.add(new THREE.HemisphereLight(0xaacaff,0x172044,2));
+
+const sun=new THREE.DirectionalLight(0xffffff,3);
+sun.position.set(-4,8,6);
+sun.castShadow=true;
+scene.add(sun);
+
+const blueLight=new THREE.PointLight(0x268bff,30,12);
+blueLight.position.set(3,3,2);
+scene.add(blueLight);
+
+const purpleLight=new THREE.PointLight(0x8b42ff,25,12);
+purpleLight.position.set(-3,2,-2);
+scene.add(purpleLight);
+
+/* Materials */
+function material(color,metalness=0,roughness=.6){
+ return new THREE.MeshStandardMaterial({
+  color,metalness,roughness
+ });
+}
+const dark=material(0x101629,.35,.4);
+const blue=material(0x174b9a,.5,.35);
+const gold=material(0xffc94d,.65,.3);
+const white=material(0xeaf3ff,.2,.3);
+
+/* Helpers */
+function sphere(parent,x,y,z,sx,sy,sz,mat){
+ const mesh=new THREE.Mesh(
+  new THREE.SphereGeometry(1,24,18),mat
+ );
+ mesh.position.set(x,y,z);
+ mesh.scale.set(sx,sy,sz);
+ mesh.castShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+
+function cylinder(parent,x,y,z,rt,rb,h,mat){
+ const mesh=new THREE.Mesh(
+  new THREE.CylinderGeometry(rt,rb,h,20),mat
+ );
+ mesh.position.set(x,y,z);
+ mesh.castShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+
+function link(parent,a,b,r,mat){
+ const start=new THREE.Vector3(...a);
+ const end=new THREE.Vector3(...b);
+ const direction=new THREE.Vector3().subVectors(end,start);
+ const mesh=new THREE.Mesh(
+  new THREE.CylinderGeometry(r,r,direction.length(),16),mat
+ );
+ mesh.position.copy(start).add(end).multiplyScalar(.5);
+ mesh.quaternion.setFromUnitVectors(
+  new THREE.Vector3(0,1,0),direction.normalize()
+ );
+ mesh.castShadow=true;
+ parent.add(mesh);
+ return mesh;
+}
+
+/* Ground */
+const ground=new THREE.Mesh(
+ new THREE.CircleGeometry(13,64),
+ material(0x17254e,.3,.8)
+);
+ground.rotation.x=-Math.PI/2;
+ground.position.y=-.12;
+ground.receiveShadow=true;
+scene.add(ground);
+
+/* Glowing lobby platform */
+const platform=new THREE.Group();
+scene.add(platform);
+
+const base=new THREE.Mesh(
+ new THREE.CylinderGeometry(2.2,2.5,.32,64),
+ material(0x182b62,.7,.25)
+);
+base.position.y=.15;
+base.castShadow=true;
+platform.add(base);
+
+const ring=new THREE.Mesh(
+ new THREE.TorusGeometry(2.2,.055,12,80),
+ new THREE.MeshStandardMaterial({
+  color:0x39caff,emissive:0x168aff,emissiveIntensity:2
+ })
+);
+ring.rotation.x=Math.PI/2;
+ring.position.y=.34;
+platform.add(ring);
+
+const ring2=ring.clone();
+ring2.scale.set(.82,.82,.82);
+ring2.position.y=.37;
+platform.add(ring2);
+
+/* Background buildings */
+for(let i=0;i<13;i++){
+ const h=1.5+Math.random()*3;
+ const x=(i-6)*1.25;
+ const b=new THREE.Mesh(
+  new THREE.BoxGeometry(.7,h,.7),
+  material(i%2?0x233d78:0x172b58,.3,.5)
+ );
+ b.position.set(x,h/2-0.1,-4.5-Math.random()*2);
+ scene.add(b);
+
+ for(let j=0;j<3;j++){
+  const w=new THREE.Mesh(
+   new THREE.BoxGeometry(.12,.13,.03),
+   new THREE.MeshBasicMaterial({color:0x4b9dff})
+  );
+  w.position.set(x,h*.25+j*.45,-4.12);
+  scene.add(w);
+ }
+}
+
+/* Character */
+const hero=new THREE.Group();
+scene.add(hero);
+
+const torso=new THREE.Mesh(
+ new THREE.CapsuleGeometry(.43,.85,6,16),blue
+);
+torso.position.y=1.65;
+torso.castShadow=true;
+hero.add(torso);
+
+/* Armor chest */
+const chest=sphere(hero,0,1.8,.36,.32,.42,.12,dark);
+const chestLine=new THREE.Mesh(
+ new THREE.BoxGeometry(.42,.055,.06),gold
+);
+chestLine.position.set(0,1.8,.48);
+hero.add(chestLine);
+
+/* Neck and head */
+cylinder(hero,0,2.35,0,.16,.16,.25,dark);
+sphere(hero,0,2.85,0,.43,.48,.38,material(0xc58a62));
+
+/* Hair and headband */
+sphere(hero,0,3.13,-.02,.46,.25,.4,dark);
+const band=sphere(hero,0,2.94,.32,.43,.09,.12,blue);
+
+/* Face mask */
+sphere(hero,0,2.68,.34,.34,.16,.12,dark);
+sphere(hero,-.16,2.88,.36,.045,.035,.025,white);
+sphere(hero,.16,2.88,.36,.045,.035,.025,white);
+
+/* Shoulder armor */
+sphere(hero,-.52,2.05,0,.27,.25,.28,dark);
+sphere(hero,.52,2.05,0,.27,.25,.28,dark);
+
+/* Arms */
+link(hero,[-.52,2.05,0],[-.72,1.45,.15],.13,dark);
+link(hero,[-.72,1.45,.15],[-.6,1.1,.25],.11,blue);
+link(hero,[.52,2.05,0],[.72,1.45,.15],.13,dark);
+link(hero,[.72,1.45,.15],[.6,1.1,.25],.11,blue);
+
+/* Gloves */
+sphere(hero,-.6,1.08,.25,.14,.15,.14,dark);
+sphere(hero,.6,1.08,.25,.14,.15,.14,dark);
+
+/* Legs */
+link(hero,[-.22,1.2,0],[-.25,.48,.05],.17,dark);
+link(hero,[.22,1.2,0],[.25,.48,.05],.17,dark);
+sphere(hero,-.25,.34,.12,.22,.16,.34,blue);
+sphere(hero,.25,.34,.12,.22,.16,.34,blue);
+
+/* Belt */
+const belt=new THREE.Mesh(
+ new THREE.TorusGeometry(.31,.055,8,24),
+ gold
+);
+belt.position.y=1.22;
+belt.rotation.x=Math.PI/2;
+hero.add(belt);
+
+/* Panda pet */
+const pet=new THREE.Group();
+pet.position.set(1.65,.35,.1);
+scene.add(pet);
+
+sphere(pet,0,.48,0,.48,.48,.4,white);
+sphere(pet,0,.98,0,.39,.38,.35,white);
+sphere(pet,-.29,1.25,0,.15,.18,.14,dark);
+sphere(pet,.29,1.25,0,.15,.18,.14,dark);
+sphere(pet,-.15,.98,.31,.12,.16,.07,dark);
+sphere(pet,.15,.98,.31,.12,.16,.07,dark);
+sphere(pet,0,.84,.35,.09,.07,.06,dark);
+sphere(pet,-.23,.12,0,.16,.13,.2,dark);
+sphere(pet,.23,.12,0,.16,.13,.2,dark);
+
+/* Floating stars */
+const stars=new THREE.Group();
+scene.add(stars);
+for(let i=0;i<45;i++){
+ const s=new THREE.Mesh(
+  new THREE.SphereGeometry(.025+Math.random()*.025,8,8),
+  new THREE.MeshBasicMaterial({color:0x9bcaff})
+ );
+ s.position.set(
+  (Math.random()-.5)*12,
+  1+Math.random()*6,
+  -2-Math.random()*7
+ );
+ stars.add(s);
+}
+
+/* Resize */
+function resize(){
+ const w=canvas.clientWidth;
+ const h=canvas.clientHeight;
+ if(!w||!h)return;
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+ renderer.setSize(w,h,false);
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
+
+/* Animation */
+const clock=new THREE.Clock();
+
+function animate(){
+ requestAnimationFrame(animate);
+ const t=clock.getElapsedTime();
+
+ hero.position.y=.04+Math.sin(t*1.5)*.045;
+ hero.rotation.y=Math.sin(t*.45)*.12;
+
+ pet.position.y=.35+Math.abs(Math.sin(t*2))*.13;
+ pet.rotation.y=Math.sin(t)*.18;
+
+ ring.rotation.z=t*.35;
+ ring2.rotation.z=-t*.5;
+ stars.rotation.y=t*.025;
+
+ renderer.render(scene,camera);
+}
+animate();
+
+/* Firebase login protection */
 import {initializeApp,getApps}
 from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-
-import {
- getAuth,onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getAuth,onAuthStateChanged}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
@@ -311,16 +395,11 @@ const firebaseConfig={
  measurementId:"G-H6S8HE3CNV"
 };
 
-const app=getApps().length
- ?getApps()[0]
- :initializeApp(firebaseConfig);
-
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
 const auth=getAuth(app);
 
 onAuthStateChanged(auth,user=>{
- if(!user){
-  location.href="index.html";
- }
+ if(!user)location.href="index.html";
 });
 </script>
 
