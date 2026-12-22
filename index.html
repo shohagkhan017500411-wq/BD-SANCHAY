@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#04150f">
 <title>BD VOICE CLUB</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#04150f;color:white;font-family:Arial,sans-serif;padding-bottom:95px}
@@ -65,19 +66,12 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
 .auth-card{width:100%;max-width:410px;background:linear-gradient(145deg,#124632,#061c14);border:1px solid #16875a;border-radius:20px;padding:24px;box-shadow:0 12px 35px #000}
 .auth-card h1{text-align:center;font-size:25px;margin-bottom:8px}
 .auth-sub{text-align:center;color:#a7c9b9;margin-bottom:20px;font-size:14px}
-.auth-tabs{display:flex;gap:8px;margin-bottom:14px}
-.auth-tabs button{flex:1;padding:11px;border-radius:10px;border:1px solid #277357;background:#08271c;color:#fff;font-weight:bold}
-.auth-tabs button.selected{background:#28e98d;color:#00301c}
-.auth-card label{display:block;margin-top:10px;font-size:13px;color:#c4dacf}
-.auth-card input{margin:7px 0 8px}
 .auth-error{min-height:20px;color:#ff9eaa;font-size:13px;margin-top:10px;text-align:center}
 .auth-hidden{display:none!important}
-.photo-pick{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0 14px}
-.photo-preview{width:96px;height:96px;border-radius:50%;border:3px solid #00ed80;background:#14583d;object-fit:cover;display:block}
-.photo-pick input{font-size:12px;padding:8px}
 .logout-btn{margin-top:12px;background:#9f1d36;color:white}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -89,9 +83,14 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
    <span id="diamondBalance">0</span>
   </div>
  </div>
+
  <div class="home-shortcuts">
-  <button class="shortcut" onclick="showPage('chats')"><span>📡</span>Live Club</button>
-  <button class="shortcut" onclick="showPage('leaderboard')"><span>🏆</span>Leaderboard</button>
+  <button class="shortcut" onclick="showPage('chats')">
+   <span>📡</span>Live Club
+  </button>
+  <button class="shortcut" onclick="showPage('leaderboard')">
+   <span>🏆</span>Leaderboard
+  </button>
  </div>
 </header>
 
@@ -109,12 +108,21 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
 
 <section id="profile" class="page profile-page">
  <h2>My Profile</h2>
+
  <img id="profilePhoto" class="avatar" alt="Profile photo" style="display:none">
+
  <div id="defaultAvatar" class="avatar">👨</div>
+
  <h2 id="profileName">Member</h2>
- <p id="profileUid">Email account</p>
- <button class="primary" onclick="editName()">✏️ Edit Profile Name</button>
- <button class="primary logout-btn" onclick="logoutUser()">Log Out</button>
+ <p id="profileUid">Google account</p>
+
+ <button class="primary" onclick="editName()">
+  ✏️ Edit Profile Name
+ </button>
+
+ <button class="primary logout-btn" onclick="logoutUser()">
+  Log Out
+ </button>
 </section>
 
 <section id="roomPage" class="page room-screen">
@@ -125,40 +133,74 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
    <small style="color:#00e878">● Demo Room</small>
   </div>
  </div>
+
  <div class="room-stage">
   <div class="host-avatar">🎙️</div>
   <h2 id="hostName">Room Host</h2>
   <p>Host · Demo Room</p>
  </div>
+
  <div class="section">
   <h3>👥 Members</h3>
   <div class="members">
-   <div class="member"><div class="member-avatar">👨</div>You 🎤</div>
-   <div class="member"><div class="member-avatar">👩</div>Guest</div>
-   <div class="member"><div class="member-avatar">👨</div>Guest</div>
+   <div class="member">
+    <div class="member-avatar">👨</div>You 🎤
+   </div>
+   <div class="member">
+    <div class="member-avatar">👩</div>Guest
+   </div>
+   <div class="member">
+    <div class="member-avatar">👨</div>Guest
+   </div>
   </div>
  </div>
+
  <div class="chat-box">
   <h3 style="margin-bottom:8px">💬 Room Chat</h3>
-  <div class="messages" id="messages"><div class="message">Welcome to BD Voice Club!</div></div>
+
+  <div class="messages" id="messages">
+   <div class="message">Welcome to BD Voice Club!</div>
+  </div>
+
   <div class="chat-input">
    <input id="chatText" placeholder="Type a message...">
    <button onclick="sendMessage()">➤</button>
   </div>
  </div>
+
  <div class="controls">
-  <div class="control"><button id="micBtn" onclick="toggleControl('micBtn')">🎙️</button><p>Mic On</p></div>
-  <div class="control"><button id="speakerBtn" onclick="toggleControl('speakerBtn')">🔊</button><p>Speaker On</p></div>
-  <div class="control"><button onclick="alert('Video calling coming soon')">📹</button><p>Video</p></div>
-  <div class="control"><button class="leave" onclick="showPage('home')">📞</button><p>Leave</p></div>
+  <div class="control">
+   <button id="micBtn" onclick="toggleControl('micBtn')">🎙️</button>
+   <p>Mic On</p>
+  </div>
+
+  <div class="control">
+   <button id="speakerBtn" onclick="toggleControl('speakerBtn')">🔊</button>
+   <p>Speaker On</p>
+  </div>
+
+  <div class="control">
+   <button onclick="alert('Video calling coming soon')">📹</button>
+   <p>Video</p>
+  </div>
+
+  <div class="control">
+   <button class="leave" onclick="showPage('home')">📞</button>
+   <p>Leave</p>
+  </div>
  </div>
 </section>
 
 <nav class="bottom-menu">
  <button class="menu-item active" onclick="showPage('home',this)">
-  <span class="menu-icon"><svg viewBox="0 0 24 24"><path d="M3 11L12 3L21 11V21H14V15H10V21H3Z"/></svg></span>
+  <span class="menu-icon">
+   <svg viewBox="0 0 24 24">
+    <path d="M3 11L12 3L21 11V21H14V15H10V21H3Z"/>
+   </svg>
+  </span>
   <span class="menu-label">Home</span>
  </button>
+
  <button class="menu-item voice-nav" onclick="openModal('createModal')">
   <span class="voice-circle">
    <svg viewBox="0 0 64 64">
@@ -170,8 +212,14 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
   </span>
   <span class="menu-label">Voice Club</span>
  </button>
+
  <button class="menu-item" onclick="showPage('profile',this)">
-  <span class="menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21C4 16 7 14 12 14S20 16 20 21Z"/></svg></span>
+  <span class="menu-icon">
+   <svg viewBox="0 0 24 24">
+    <circle cx="12" cy="8" r="4"/>
+    <path d="M4 21C4 16 7 14 12 14S20 16 20 21Z"/>
+   </svg>
+  </span>
   <span class="menu-label">Profile</span>
  </button>
 </nav>
@@ -179,202 +227,183 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
 <div class="modal" id="createModal">
  <div class="modal-box">
   <h2>🎙️ Create Voice Room</h2>
+
   <label>Room Name</label>
   <input id="newRoomName" placeholder="Enter room name">
+
   <button class="primary" onclick="createRoom()">Create Room</button>
   <button class="cancel" onclick="closeModal('createModal')">Cancel</button>
  </div>
 </div>
 
+<!-- GOOGLE LOGIN -->
 <div class="auth-overlay" id="authOverlay">
  <div class="auth-card">
   <h1>BD <span style="color:#00ed80">VOICE CLUB</span></h1>
-  <p class="auth-sub">ইমেইলে পাঠানো OTP দিয়ে প্রবেশ করুন</p>
-  <div class="auth-tabs">
-   <button id="loginTab" class="selected" onclick="setAuthMode('login')">লগইন</button>
-   <button id="signupTab" onclick="setAuthMode('signup')">নতুন অ্যাকাউন্ট</button>
-  </div>
-  <div id="signupFields" class="auth-hidden">
-   <label>প্রোফাইল ফটো</label>
-   <div class="photo-pick">
-    <img id="photoPreview" class="photo-preview" alt="Photo preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Crect width='100%25' height='100%25' fill='%2314583d'/%3E%3Ctext x='50%25' y='58%25' font-size='38' text-anchor='middle' fill='white'%3E%2B%3C/text%3E%3C/svg%3E">
-    <input id="signupPhoto" type="file" accept="image/png,image/jpeg,image/webp" onchange="previewSignupPhoto(event)">
-   </div>
-   <label>আপনার নাম</label>
-   <input id="signupName" placeholder="নাম লিখুন" autocomplete="name">
-  </div>
-  <label>ইমেইল ঠিকানা</label>
-  <input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email">
-  <div id="otpArea" class="auth-hidden">
-   <label>ইমেইলে পাওয়া OTP কোড</label>
-   <input id="authOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="OTP কোড লিখুন">
-  </div>
-  <button class="primary" id="authSubmit" onclick="submitAuth()">OTP পাঠান</button>
+
+  <p class="auth-sub">
+   আপনার Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন
+  </p>
+
+  <button class="primary" id="googleLoginBtn" onclick="googleLogin()">
+   🌐 Continue with Google
+  </button>
+
   <p class="auth-error" id="authError"></p>
-  <p style="color:#8eaf9f;font-size:11px;text-align:center;margin-top:8px">একবার লগইন হলে পরেরবার স্বয়ংক্রিয়ভাবে প্রবেশ হবে। ছবি সর্বোচ্চ ৫ MB।</p>
+
+  <p style="color:#8eaf9f;font-size:11px;text-align:center;margin-top:8px">
+   একবার লগইন করলে পরেরবার স্বয়ংক্রিয়ভাবে প্রবেশ হবে।
+  </p>
  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+/* SUPABASE CONFIG */
 const SUPABASE_URL='https://gkpcyicpssvjaguwpufh.supabase.co';
+
 const SUPABASE_KEY='sb_publishable_tacxZELy1PB4O8eY9-I4bw_nTDl7Ery';
 
 let supabaseClient=null;
-let authMode='login';
-let selectedAvatar=null;
-let otpSent=false;
 
-function setAuthMode(mode){
- authMode=mode;
- otpSent=false;
- document.getElementById('loginTab').classList.toggle('selected',mode==='login');
- document.getElementById('signupTab').classList.toggle('selected',mode==='signup');
- document.getElementById('signupFields').classList.toggle('auth-hidden',mode!=='signup');
- document.getElementById('otpArea').classList.add('auth-hidden');
- document.getElementById('authOtp').value='';
- document.getElementById('authEmail').readOnly=false;
- document.getElementById('authSubmit').textContent='OTP পাঠান';
- document.getElementById('authError').textContent='';
-}
 
+/* AUTH ERROR */
 function showAuthError(message){
- document.getElementById('authError').textContent=message;
+ const el=document.getElementById('authError');
+ if(el)el.textContent=message||'';
 }
 
-function previewSignupPhoto(event){
- const file=event.target.files && event.target.files[0];
- if(!file)return;
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){
-  showAuthError('JPG, PNG বা WEBP ছবি দিন (সর্বোচ্চ ৫ MB)।');
-  event.target.value='';
-  selectedAvatar=null;
+
+/* GOOGLE LOGIN */
+async function googleLogin(){
+
+ if(!supabaseClient){
+  showAuthError('Supabase সংযোগ হচ্ছে না। পেজ রিফ্রেশ করুন।');
   return;
  }
- selectedAvatar=file;
- document.getElementById('photoPreview').src=URL.createObjectURL(file);
+
+ const btn=document.getElementById('googleLoginBtn');
+
+ btn.disabled=true;
+ btn.textContent='Google খুলছে...';
+
  showAuthError('');
+
+ try{
+
+  const {error}=await supabaseClient.auth.signInWithOAuth({
+   provider:'google',
+
+   options:{
+    redirectTo:window.location.origin+window.location.pathname,
+
+    queryParams:{
+     prompt:'select_account'
+    }
+   }
+  });
+
+  if(error)throw error;
+
+ }catch(error){
+
+  showAuthError(error.message||'Google Login করা যায়নি।');
+
+  btn.disabled=false;
+  btn.textContent='🌐 Continue with Google';
+ }
 }
 
-async function showSignedIn(user){
+
+/* SHOW GOOGLE PROFILE */
+function showSignedIn(user){
+
  document.getElementById('authOverlay').classList.add('auth-hidden');
+
  const meta=user.user_metadata||{};
- document.getElementById('profileName').textContent=meta.display_name||user.email||'Member';
- document.getElementById('profileUid').textContent=user.email||'Email account';
+
+ const name=
+  meta.full_name||
+  meta.name||
+  meta.display_name||
+  user.email||
+  'Member';
+
+ document.getElementById('profileName').textContent=name;
+
+ document.getElementById('profileUid').textContent=
+  user.email||'Google account';
+
  const photo=document.getElementById('profilePhoto');
+
  const fallback=document.getElementById('defaultAvatar');
- if(meta.avatar_url){
-  photo.src=meta.avatar_url;
+
+ const avatar=meta.avatar_url||meta.picture||'';
+
+ if(avatar){
+
+  photo.src=avatar;
   photo.style.display='block';
   fallback.style.display='none';
+
  }else{
+
+  photo.removeAttribute('src');
   photo.style.display='none';
   fallback.style.display='grid';
  }
 }
 
-async function submitAuth(){
- if(!supabaseClient){
-  showAuthError('Supabase সংযোগ হচ্ছে না। পেজ রিফ্রেশ করুন।');
-  return;
- }
- const email=document.getElementById('authEmail').value.trim().toLowerCase();
- const btn=document.getElementById('authSubmit');
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  showAuthError('সঠিক ইমেইল ঠিকানা দিন।');
-  return;
- }
- btn.disabled=true;
- btn.textContent='অপেক্ষা করুন...';
- try{
-  if(!otpSent){
-   if(authMode==='signup'){
-    const name=document.getElementById('signupName').value.trim();
-    if(!name)throw new Error('আপনার নাম লিখুন।');
-    if(!selectedAvatar)throw new Error('প্রোফাইল ফটো নির্বাচন করুন।');
-   }
-   const options={shouldCreateUser:authMode==='signup'};
-   if(authMode==='signup'){
-    options.data={display_name:document.getElementById('signupName').value.trim()};
-   }
-   const {error}=await supabaseClient.auth.signInWithOtp({email,options});
-   if(error)throw error;
-   otpSent=true;
-   document.getElementById('authEmail').readOnly=true;
-   document.getElementById('otpArea').classList.remove('auth-hidden');
-   btn.textContent='OTP যাচাই করুন';
-   showAuthError('ইমেইলে OTP পাঠানো হয়েছে। ইনবক্স ও Spam ফোল্ডার দেখুন।');
-   return;
-  }
 
-  const token=document.getElementById('authOtp').value.trim();
-  if(!token)throw new Error('ইমেইলে পাওয়া OTP লিখুন।');
+/* CLEAR PROFILE AFTER LOGOUT */
+function clearSignedInProfile(){
 
-  const {data,error}=await supabaseClient.auth.verifyOtp({
-   email:email,
-   token:token,
-   type:'email'
-  });
-  if(error)throw error;
+ document.getElementById('profileName').textContent='Member';
 
-  let user=data.user;
+ document.getElementById('profileUid').textContent='Google account';
 
-  if(authMode==='signup'&&selectedAvatar){
-   const file=selectedAvatar;
-   const ext=(file.name.split('.').pop()||'jpg').toLowerCase();
-   const path=user.id+'/'+Date.now()+'.'+ext;
+ const photo=document.getElementById('profilePhoto');
 
-   const upload=await supabaseClient.storage
-    .from('bdvc-avatars')
-    .upload(path,file,{upsert:true,contentType:file.type});
-   if(upload.error)throw upload.error;
+ photo.removeAttribute('src');
+ photo.style.display='none';
 
-   const publicUrl=supabaseClient.storage
-    .from('bdvc-avatars')
-    .getPublicUrl(path).data.publicUrl;
-
-   const update=await supabaseClient.auth.updateUser({
-    data:{
-     display_name:document.getElementById('signupName').value.trim(),
-     avatar_url:publicUrl
-    }
-   });
-   if(update.error)throw update.error;
-   user=update.data.user;
-  }
-
-  selectedAvatar=null;
-  otpSent=false;
-  showSignedIn(user);
-
- }catch(error){
-  showAuthError(error.message||'লগইন করা যায়নি।');
- }finally{
-  btn.disabled=false;
-  btn.textContent=otpSent?'OTP যাচাই করুন':'OTP পাঠান';
- }
+ document.getElementById('defaultAvatar').style.display='grid';
 }
 
+
+/* LOGOUT */
 async function logoutUser(){
+
  if(!supabaseClient)return;
- const {error}=await supabaseClient.auth.signOut();
+
+ const {error}=await supabaseClient.auth.signOut({
+  scope:'local'
+ });
+
  if(error){
   alert(error.message);
   return;
  }
- otpSent=false;
- selectedAvatar=null;
- document.getElementById('authEmail').value='';
- document.getElementById('authEmail').readOnly=false;
- document.getElementById('authOtp').value='';
- document.getElementById('otpArea').classList.add('auth-hidden');
- document.getElementById('authOverlay').classList.remove('auth-hidden');
- setAuthMode('login');
+
+ clearSignedInProfile();
+
  showPage('home');
+
+ document.getElementById('authOverlay').classList.remove('auth-hidden');
+
+ const btn=document.getElementById('googleLoginBtn');
+
+ btn.disabled=false;
+ btn.textContent='🌐 Continue with Google';
 }
 
+
+/* INITIALIZE AUTH */
 async function initVoiceClubAuth(){
+
  try{
+
   if(!window.supabase){
    showAuthError('Supabase লাইব্রেরি লোড হয়নি।');
    return;
@@ -383,53 +412,87 @@ async function initVoiceClubAuth(){
   supabaseClient=window.supabase.createClient(
    SUPABASE_URL,
    SUPABASE_KEY,
-   {auth:{
-    persistSession:true,
-    autoRefreshToken:true,
-    detectSessionInUrl:true
-   }}
+   {
+    auth:{
+     persistSession:true,
+     autoRefreshToken:true,
+     detectSessionInUrl:true
+    }
+   }
   );
 
   const {data:{session},error}=await supabaseClient.auth.getSession();
+
   if(error)throw error;
 
-  if(session&&session.user)showSignedIn(session.user);
+  if(session&&session.user){
+
+   showSignedIn(session.user);
+
+  }else{
+
+   document.getElementById('authOverlay').classList.remove('auth-hidden');
+  }
 
   supabaseClient.auth.onAuthStateChange((_event,newSession)=>{
+
    if(newSession&&newSession.user){
+
     showSignedIn(newSession.user);
+
    }else{
+
+    clearSignedInProfile();
+
     document.getElementById('authOverlay').classList.remove('auth-hidden');
    }
   });
 
  }catch(error){
+
   showAuthError(error.message||'Supabase সংযোগ ব্যর্থ হয়েছে।');
  }
 }
 
+
+/* PAGE NAVIGATION */
 function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
  const page=document.getElementById(id);
+
  if(page)page.classList.add('active');
 
  document.querySelectorAll('.bottom-menu .menu-item')
  .forEach(b=>b.classList.remove('active'));
 
  if(button){
+
   button.classList.add('active');
+
  }else if(id==='home'){
+
   document.querySelector('.bottom-menu .menu-item:first-child').classList.add('active');
+
  }else if(id==='profile'){
+
   document.querySelector('.bottom-menu .menu-item:last-child').classList.add('active');
  }
+
  window.scrollTo(0,0);
 }
 
+
+/* MENU */
 function toggleMenu(){
  alert('Menu coming soon');
 }
 
+
+/* MODAL */
 function openModal(id){
  document.getElementById(id).style.display='flex';
 }
@@ -438,66 +501,117 @@ function closeModal(id){
  document.getElementById(id).style.display='none';
 }
 
+
+/* JOIN ROOM */
 function joinRoom(name){
+
  document.getElementById('roomTitle').textContent=name;
+
  document.getElementById('hostName').textContent=name+' Host';
+
  document.getElementById('messages').innerHTML=
  '<div class="message">Welcome to '+escapeHTML(name)+'!</div>';
+
  document.getElementById('micBtn').classList.remove('off');
+
  document.getElementById('speakerBtn').classList.remove('off');
+
  document.getElementById('micBtn').nextElementSibling.textContent='Mic On';
+
  document.getElementById('speakerBtn').nextElementSibling.textContent='Speaker On';
+
  showPage('roomPage');
 }
 
+
+/* CREATE ROOM */
 function createRoom(){
+
  let name=document.getElementById('newRoomName').value.trim();
+
  if(!name){
   alert('রুমের নাম লিখুন');
   return;
  }
+
  document.getElementById('newRoomName').value='';
+
  closeModal('createModal');
+
  joinRoom(name);
 }
 
+
+/* MIC AND SPEAKER */
 function toggleControl(id){
+
  let btn=document.getElementById(id);
+
  btn.classList.toggle('off');
+
  if(id==='micBtn'){
-  btn.nextElementSibling.textContent=btn.classList.contains('off')?'Mic Off':'Mic On';
+
+  btn.nextElementSibling.textContent=
+   btn.classList.contains('off')?'Mic Off':'Mic On';
+
  }else{
-  btn.nextElementSibling.textContent=btn.classList.contains('off')?'Speaker Off':'Speaker On';
+
+  btn.nextElementSibling.textContent=
+   btn.classList.contains('off')?'Speaker Off':'Speaker On';
  }
 }
 
+
+/* CHAT */
 function sendMessage(){
+
  let input=document.getElementById('chatText');
+
  let value=input.value.trim();
+
  if(!value)return;
+
  let msg=document.createElement('div');
+
  msg.className='message';
+
  msg.textContent='You: '+value;
+
  document.getElementById('messages').appendChild(msg);
+
  input.value='';
+
  document.getElementById('messages').scrollTop=99999;
 }
 
+
+/* EDIT PROFILE NAME */
 async function editName(){
+
  if(!supabaseClient)return;
+
  let name=prompt('আপনার নতুন নাম লিখুন');
+
  if(!name||!name.trim())return;
+
  const {data,error}=await supabaseClient.auth.updateUser({
-  data:{display_name:name.trim()}
+  data:{
+   display_name:name.trim()
+  }
  });
+
  if(error){
   alert(error.message);
   return;
  }
+
  showSignedIn(data.user);
 }
 
+
+/* HTML ESCAPE */
 function escapeHTML(s){
+
  return s.replace(/[&<>"']/g,c=>({
   '&':'&amp;',
   '<':'&lt;',
@@ -507,7 +621,10 @@ function escapeHTML(s){
  }[c]));
 }
 
+
+/* START */
 initVoiceClubAuth();
+
 </script>
 </body>
 </html>
