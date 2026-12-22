@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD VOICE CLUB - Profile</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101010;color:white;
+ font-family:Arial,sans-serif;padding-bottom:85px;
+}
+header{
+ height:58px;padding:0 16px;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #292929;
+ position:sticky;top:0;background:#101010;z-index:5;
+}
+header h3{font-size:19px;margin:0}
+.diamond{
+ background:#292929;border-radius:20px;
+ padding:6px 11px;font-size:13px;font-weight:bold;
+}
+.profile{text-align:center;padding:22px 15px 15px}
+.avatar{
+ width:95px;height:95px;border-radius:50%;
+ object-fit:cover;border:2px solid white;
+ background:#333;
+}
+.name{font-size:22px;margin:12px 0 18px}
+.stats{
+ display:flex;justify-content:center;gap:38px;
+ margin:15px 0 20px;
+}
+.stat strong{display:block;font-size:20px}
+.stat span{font-size:12px;color:#aaa}
+.actions{display:flex;gap:9px;justify-content:center}
+.actions button{
+ flex:1;max-width:170px;border:0;border-radius:6px;
+ background:#303030;color:white;padding:11px;
+ font-weight:bold;
+}
+.bio{font-size:14px;color:#ccc;margin:17px 0 5px}
+.section-title{
+ font-size:15px;font-weight:bold;
+ padding:14px 15px 10px;
+}
+.stories{
+ display:flex;gap:15px;overflow-x:auto;
+ padding:4px 15px 14px;
+}
+.story-item{min-width:66px;text-align:center;font-size:12px;color:#ddd}
+.story-circle{
+ width:65px;height:65px;border-radius:50%;
+ border:2px solid #777;padding:3px;
+ display:flex;align-items:center;justify-content:center;
+ margin:auto auto 6px;overflow:hidden;
+ background:#222;font-size:25px;
+}
+.story-circle img,.story-circle video{
+ width:100%;height:100%;object-fit:cover;border-radius:50%;
+}
+.add-story{border:2px solid white;color:white}
+.tabs{
+ display:flex;justify-content:space-around;
+ border-top:1px solid #333;border-bottom:1px solid #333;
+ margin-top:5px;
+}
+.tab{
+ flex:1;background:none;border:0;color:#888;
+ padding:14px 5px;font-size:14px;
+}
+.tab.active{color:white;border-bottom:2px solid white}
+.content{
+ min-height:180px;padding:25px 15px;text-align:center;
+ color:#aaa;font-size:14px;
+}
+.empty-icon{font-size:35px;margin-bottom:10px}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;height:65px;
+ background:#101010;border-top:1px solid #333;
+ display:flex;justify-content:space-around;align-items:center;
+ z-index:10;
+}
+.bottom a{
+ text-decoration:none;color:#999;text-align:center;
+ font-size:12px;
+}
+.bottom a.active{color:white}
+.bottom .ico{font-size:22px;display:block;margin-bottom:3px}
+.logout{
+ display:block;margin:20px auto 25px;
+ padding:11px 30px;background:#292929;
+ color:#ff7777;border:0;border-radius:7px;
+}
+.modal{
+ display:none;position:fixed;inset:0;
+ background:#000b;z-index:20;
+ align-items:center;justify-content:center;padding:18px;
+}
+.modal.show{display:flex}
+.modal-box{
+ background:#202020;border-radius:13px;padding:20px;
+ width:100%;max-width:380px;
+}
+.modal-box h3{margin-top:0}
+.modal-box input,.modal-box textarea{
+ width:100%;padding:12px;margin:8px 0;
+ border:1px solid #555;border-radius:7px;
+ background:#111;color:white;
+}
+.modal-box button{
+ padding:11px;border:0;border-radius:7px;
+ background:#fff;color:#111;font-weight:bold;
+ margin:6px 3px 0 0;
+}
+.modal-box .cancel{background:#444;color:white}
+.preview{
+ width:85px;height:85px;border-radius:50%;
+ object-fit:cover;display:block;margin:10px auto;
+}
+.story-view{
+ max-width:380px;width:100%;max-height:75vh;
+ object-fit:contain;border-radius:12px;
+}
+#storyViewer .modal-box{text-align:center}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h3>My Profile</h3>
+ <div class="diamond">💎 0</div>
+</header>
+
+<main>
+ <section class="profile">
+  <img id="userPhoto" class="avatar" src="" alt="Profile Photo">
+  <h2 id="userName" class="name">Loading...</h2>
+
+  <div class="stats">
+   <div class="stat">
+    <strong id="followingCount">0</strong>
+    <span>Following</span>
+   </div>
+   <div class="stat">
+    <strong id="followersCount">0</strong>
+    <span>Followers</span>
+   </div>
+   <div class="stat">
+    <strong id="likesCount">0</strong>
+    <span>Likes</span>
+   </div>
+  </div>
+
+  <div class="actions">
+   <button onclick="openEdit()">Edit Profile</button>
+   <button onclick="shareProfile()">Share Profile</button>
+  </div>
+
+  <div id="bioText" class="bio"></div>
+ </section>
+
+ <div class="section-title">Stories</div>
+
+ <section class="stories" id="storiesList">
+  <div class="story-item" onclick="addStory()">
+   <div class="story-circle add-story">+</div>
+   Add Story
+  </div>
+ </section>
+
+ <div class="tabs">
+  <button class="tab active" onclick="changeTab('story',this)">Story</button>
+  <button class="tab" onclick="changeTab('likes',this)">Likes</button>
+  <button class="tab" onclick="changeTab('saved',this)">Saved</button>
+ </div>
+
+ <section class="content" id="tabContent">
+  <div class="empty-icon">📷</div>
+  No Stories Yet
+ </section>
+
+ <button class="logout" onclick="logoutUser()">Log Out</button>
+</main>
+
+<nav class="bottom">
+ <a href="index.html">
+  <span class="ico">⌂</span>Home
+ </a>
+ <a href="index.html">
+  <span class="ico">🎙</span>Voice Club
+ </a>
+ <a href="profile.html" class="active">
+  <span class="ico">♙</span>Profile
+ </a>
+</nav>
+
+<!-- Edit Profile -->
+<div class="modal" id="editModal">
+ <div class="modal-box">
+  <h3>Edit Profile</h3>
+  <img id="editPreview" class="preview" src="" alt="">
+  <input type="file" id="photoInput" accept="image/*">
+  <input type="text" id="nameInput" placeholder="Your Name" maxlength="40">
+  <textarea id="bioInput" placeholder="Write your bio..." maxlength="150"></textarea>
+  <button onclick="saveEdit()">Save Changes</button>
+  <button class="cancel" onclick="closeEdit()">Cancel</button>
+ </div>
+</div>
+
+<!-- Story viewer -->
+<div class="modal" id="storyViewer">
+ <div class="modal-box">
+  <div id="storyMedia"></div>
+  <button class="cancel" onclick="closeStory()">Close</button>
+ </div>
+</div>
+
+<input type="file" id="storyInput" accept="image/*,video/*" hidden>
+
+<script type="module">
+import {initializeApp,getApps}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+ authDomain:"bd-top-up-7cc7b.firebaseapp.com",
+ projectId:"bd-top-up-7cc7b",
+ storageBucket:"bd-top-up-7cc7b.firebasestorage.app",
+ messagingSenderId:"106650467176",
+ appId:"1:106650467176:web:204865206e7a9e3ad2b4dd",
+ measurementId:"G-H6S8HE3CNV"
+};
+
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
+const auth=getAuth(app);
+
+let currentUser=null;
+let profileData=null;
+let selectedPhoto="";
+
+function profileKey(){
+ return "bd_voice_profile_"+currentUser.uid;
+}
+function storyKey(){
+ return "bd_voice_stories_"+currentUser.uid;
+}
+function getStories(){
+ try{return JSON.parse(localStorage.getItem(storyKey())||"[]")}
+ catch(e){return []}
+}
+function saveStories(items){
+ localStorage.setItem(storyKey(),JSON.stringify(items));
+}
+
+function showProfile(user){
+ currentUser=user;
+ try{
+  profileData=JSON.parse(localStorage.getItem(profileKey())||"null");
+ }catch(e){profileData=null}
+
+ if(!profileData||!profileData.name||!profileData.photo){
+  alert("আপনার Profile পাওয়া যায়নি। আবার Login করুন।");
+  location.href="index.html";
+  return;
+ }
+
+ document.getElementById("userName").textContent=profileData.name;
+ document.getElementById("userPhoto").src=profileData.photo;
+ document.getElementById("bioText").textContent=profileData.bio||"";
+ document.getElementById("followingCount").textContent=profileData.following||0;
+ document.getElementById("followersCount").textContent=profileData.followers||0;
+ document.getElementById("likesCount").textContent=profileData.likes||0;
+
+ renderStories();
+}
+
+onAuthStateChanged(auth,user=>{
+ if(!user){
+  location.href="index.html";
+  return;
+ }
+ showProfile(user);
+});
+
+window.openEdit=function(){
+ if(!profileData)return;
+ selectedPhoto=profileData.photo;
+ document.getElementById("editPreview").src=selectedPhoto;
+ document.getElementById("nameInput").value=profileData.name||"";
+ document.getElementById("bioInput").value=profileData.bio||"";
+ document.getElementById("editModal").classList.add("show");
+};
+
+document.getElementById("photoInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ if(!file.type.startsWith("image/")){
+  alert("শুধু ছবি নির্বাচন করুন।");return;
+ }
+ if(file.size>8*1024*1024){
+  alert("৮ MB-এর ছোট ছবি দিন।");return;
+ }
+ const reader=new FileReader();
+ reader.onload=()=>{
+  selectedPhoto=reader.result;
+  document.getElementById("editPreview").src=selectedPhoto;
+ };
+ reader.readAsDataURL(file);
+});
+
+window.saveEdit=function(){
+ const name=document.getElementById("nameInput").value.trim();
+ const bio=document.getElementById("bioInput").value.trim();
+ if(!name){alert("আপনার নাম লিখুন।");return}
+ if(!selectedPhoto){alert("Profile Photo দিন।");return}
+
+ profileData={...profileData,name,photo:selectedPhoto,bio};
+
+ try{
+  localStorage.setItem(profileKey(),JSON.stringify(profileData));
+  document.getElementById("editModal").classList.remove("show");
+  showProfile(currentUser);
+ }catch(e){
+  alert("ছবি সেভ হয়নি। ছোট ছবি ব্যবহার করুন।");
+ }
+};
+
+window.closeEdit=function(){
+ document.getElementById("editModal").classList.remove("show");
+};
+
+window.shareProfile=async function(){
+ const shareData={
+  title:"BD VOICE CLUB",
+  text:profileData.name+" - BD VOICE CLUB",
+  url:location.href
+ };
+ try{
+  if(navigator.share)await navigator.share(shareData);
+  else{
+   await navigator.clipboard.writeText(location.href);
+   alert("Profile Link Copy হয়েছে।");
+  }
+ }catch(e){}
+};
+
+window.addStory=function(){
+ document.getElementById("storyInput").click();
+};
+
+document.getElementById("storyInput").addEventListener("change",e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){
+  alert("ছবি অথবা ভিডিও নির্বাচন করুন।");return;
+ }
+ if(file.size>5*1024*1024){
+  alert("Story 5 MB-এর মধ্যে রাখুন।");return;
+ }
+
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const stories=getStories();
+   stories.unshift({
+    type:file.type.startsWith("video/")?"video":"image",
+    data:reader.result,
+    date:Date.now()
+   });
+   saveStories(stories.slice(0,20));
+   renderStories();
+   changeTab("story");
+   alert("Story যোগ হয়েছে।");
+  }catch(err){
+   alert("Story সেভ হয়নি। ছোট ফাইল ব্যবহার করুন।");
+  }
+ };
+ reader.readAsDataURL(file);
+ e.target.value="";
+});
+
+function renderStories(){
+ const box=document.getElementById("storiesList");
+ box.innerHTML=`
+  <div class="story-item" onclick="addStory()">
+   <div class="story-circle add-story">+</div>
+   Add Story
+  </div>`;
+ getStories().forEach((story,index)=>{
+  const item=document.createElement("div");
+  item.className="story-item";
+  const circle=document.createElement("div");
+  circle.className="story-circle";
+  if(story.type==="image"){
+   const img=document.createElement("img");
+   img.src=story.data;circle.appendChild(img);
+  }else{
+   circle.textContent="▶";
+  }
+  item.appendChild(circle);
+  const label=document.createElement("span");
+  label.textContent="Story";
+  item.appendChild(label);
+  item.onclick=()=>viewStory(index);
+  box.appendChild(item);
+ });
+}
+
+window.viewStory=function(index){
+ const story=getStories()[index];
+ if(!story)return;
+ const box=document.getElementById("storyMedia");
+ box.innerHTML="";
+ let media;
+ if(story.type==="video"){
+  media=document.createElement("video");
+  media.controls=true;media.autoplay=true;
+ }else{
+  media=document.createElement("img");
+ }
+ media.src=story.data;
+ media.className="story-view";
+ box.appendChild(media);
+ document.getElementById("storyViewer").classList.add("show");
+};
+
+window.closeStory=function(){
+ document.getElementById("storyViewer").classList.remove("show");
+ document.getElementById("storyMedia").innerHTML="";
+};
+
+window.changeTab=function(tab,button){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else{
+  document.querySelectorAll(".tab").forEach(x=>{
+   if(x.textContent.toLowerCase()===tab)x.classList.add("active");
+  });
+ }
+ const content=document.getElementById("tabContent");
+ content.innerHTML="";
+ if(tab==="story"){
+  const stories=getStories();
+  content.innerHTML=stories.length?
+   "আপনার Story উপরে দেখা যাচ্ছে।":
+   '<div class="empty-icon">📷</div>No Stories Yet';
+ }else if(tab==="likes"){
+  content.innerHTML='<div class="empty-icon">♡</div>No Liked Items Yet';
+ }else{
+  content.innerHTML='<div class="empty-icon">🔖</div>No Saved Items Yet';
+ }
+};
+
+window.logoutUser=async function(){
+ if(!confirm("আপনি কি Logout করতে চান?"))return;
+ try{
+  await signOut(auth);
+  location.href="index.html";
+ }catch(e){
+  alert("Logout করা যায়নি: "+e.message);
+ }
+};
+</script>
+
+</body>
+</html>
