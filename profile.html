@@ -3,25 +3,126 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b20">
 <title>BD VOICE CLUB - Profile</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;background:#101010;color:white;
- font-family:Arial,sans-serif;padding-bottom:85px;
+ background:#070b20;color:white;
+ font-family:Arial,sans-serif;
+ padding-bottom:85px;
 }
+button{cursor:pointer}
 header{
- height:58px;padding:0 16px;
- display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid #292929;
- position:sticky;top:0;background:#101010;z-index:5;
+ height:58px;padding:0 15px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ background:linear-gradient(110deg,#080e2c,#19164c);
+ border-bottom:1px solid #5146a8;
+ position:sticky;top:0;z-index:10;
 }
-header h3{font-size:19px;margin:0}
+header h3{font-size:19px}
 .diamond{
- background:#292929;border-radius:20px;
- padding:6px 11px;font-size:13px;font-weight:bold;
+ background:#17265a;border:1px solid #6276e8;
+ border-radius:20px;padding:7px 12px;
+ font-size:13px;font-weight:bold;
+}
+
+/* GAME LOBBY */
+.game-lobby{
+ margin:12px;
+ min-height:460px;
+ position:relative;
+ overflow:hidden;
+ border-radius:20px;
+ border:1px solid #6875d9;
+ background:radial-gradient(ellipse at 50% 70%,#5262c9,#17245d 55%,#080f2a);
+ box-shadow:inset 0 0 40px #7b65ff55;
+}
+.lobby-title{
+ text-align:center;padding:17px 5px;
+ color:#ffe36c;font-size:21px;
+ font-weight:900;
+ text-shadow:0 0 15px #ff9e35;
+}
+.lobby-city{
+ position:absolute;bottom:100px;
+ width:100%;height:130px;
+ background:linear-gradient(90deg,#17265c,#354c99,#101a46,#283a83);
+ clip-path:polygon(0 60%,10% 60%,10% 25%,20% 25%,20% 65%,35% 65%,35% 15%,45% 15%,45% 65%,65% 65%,65% 30%,80% 30%,80% 55%,100% 55%,100% 100%,0 100%);
+}
+.lobby-character{
+ position:absolute;z-index:2;
+ left:50%;bottom:70px;
+ transform:translateX(-50%);
+ text-align:center;
+ filter:drop-shadow(0 0 18px #6b83ff);
+}
+.lobby-character .face{font-size:95px}
+.lobby-character .suit{
+ width:105px;height:115px;margin:-5px auto 0;
+ border:2px solid #579bff;
+ border-radius:35px 35px 15px 15px;
+ background:linear-gradient(90deg,#080b19,#263b80,#080b19);
+ box-shadow:inset 0 0 25px #247bff77;
+}
+.lobby-character .feet{
+ display:flex;justify-content:center;gap:12px;
+}
+.lobby-character .feet i{
+ width:35px;height:65px;
+ background:linear-gradient(90deg,#070b18,#28335f);
+ border-radius:8px;
+}
+.lobby-pet{
+ position:absolute;z-index:3;
+ left:calc(50% + 95px);bottom:85px;
+ font-size:60px;
+ animation:lobbyPet 2s infinite ease-in-out;
+}
+@keyframes lobbyPet{
+ 50%{transform:translateY(-10px)}
+}
+.lobby-platform{
+ position:absolute;bottom:28px;left:50%;
+ transform:translateX(-50%);
+ width:260px;height:65px;
+ border:5px solid #56caff;
+ border-radius:50%;
+ box-shadow:0 0 22px #36baff;
+}
+.lobby-buttons{
+ position:absolute;z-index:5;top:80px;
+ display:grid;gap:9px;
+}
+.lobby-buttons.left{left:8px}
+.lobby-buttons.right{right:8px}
+.lobby-buttons button{
+ background:#101a43ee;color:white;
+ border:1px solid #6473d4;
+ border-radius:10px;padding:10px 8px;
+ font-size:12px;font-weight:bold;
+}
+.lobby-start{
+ display:block;width:calc(100% - 24px);
+ margin:12px;padding:16px;
+ border:2px solid #fff0a0;border-radius:14px;
+ background:linear-gradient(#ffe96a,#ffae00);
+ color:#19102b;font-size:23px;font-weight:900;
+}
+.lobby-caption{
+ text-align:center;color:#bfc8ff;
+ font-size:12px;margin:10px 0 18px;
+}
+
+/* PROFILE */
+#myProfile{
+ scroll-margin-top:70px;
+ background:#101010;
+ border-radius:18px 18px 0 0;
+ padding-top:10px;
 }
 .profile{text-align:center;padding:22px 15px 15px}
 .avatar{
@@ -31,16 +132,16 @@ header h3{font-size:19px;margin:0}
 }
 .name{font-size:22px;margin:12px 0 18px}
 .stats{
- display:flex;justify-content:center;gap:38px;
- margin:15px 0 20px;
+ display:flex;justify-content:center;
+ gap:38px;margin:15px 0 20px;
 }
 .stat strong{display:block;font-size:20px}
 .stat span{font-size:12px;color:#aaa}
 .actions{display:flex;gap:9px;justify-content:center}
 .actions button{
- flex:1;max-width:170px;border:0;border-radius:6px;
- background:#303030;color:white;padding:11px;
- font-weight:bold;
+ flex:1;max-width:170px;border:0;
+ border-radius:6px;background:#303030;
+ color:white;padding:11px;font-weight:bold;
 }
 .bio{font-size:14px;color:#ccc;margin:17px 0 5px}
 .section-title{
@@ -51,61 +152,70 @@ header h3{font-size:19px;margin:0}
  display:flex;gap:15px;overflow-x:auto;
  padding:4px 15px 14px;
 }
-.story-item{min-width:66px;text-align:center;font-size:12px;color:#ddd}
+.story-item{
+ min-width:66px;text-align:center;
+ font-size:12px;color:#ddd;
+}
 .story-circle{
  width:65px;height:65px;border-radius:50%;
  border:2px solid #777;padding:3px;
- display:flex;align-items:center;justify-content:center;
+ display:flex;align-items:center;
+ justify-content:center;
  margin:auto auto 6px;overflow:hidden;
  background:#222;font-size:25px;
 }
 .story-circle img,.story-circle video{
- width:100%;height:100%;object-fit:cover;border-radius:50%;
+ width:100%;height:100%;
+ object-fit:cover;border-radius:50%;
 }
 .add-story{border:2px solid white;color:white}
 .tabs{
  display:flex;justify-content:space-around;
- border-top:1px solid #333;border-bottom:1px solid #333;
- margin-top:5px;
+ border-top:1px solid #333;
+ border-bottom:1px solid #333;margin-top:5px;
 }
 .tab{
- flex:1;background:none;border:0;color:#888;
- padding:14px 5px;font-size:14px;
+ flex:1;background:none;border:0;
+ color:#888;padding:14px 5px;font-size:14px;
 }
 .tab.active{color:white;border-bottom:2px solid white}
 .content{
- min-height:180px;padding:25px 15px;text-align:center;
- color:#aaa;font-size:14px;
+ min-height:180px;padding:25px 15px;
+ text-align:center;color:#aaa;font-size:14px;
 }
 .empty-icon{font-size:35px;margin-bottom:10px}
-.bottom{
- position:fixed;bottom:0;left:0;right:0;height:65px;
- background:#101010;border-top:1px solid #333;
- display:flex;justify-content:space-around;align-items:center;
- z-index:10;
-}
-.bottom a{
- text-decoration:none;color:#999;text-align:center;
- font-size:12px;
-}
-.bottom a.active{color:white}
-.bottom .ico{font-size:22px;display:block;margin-bottom:3px}
 .logout{
  display:block;margin:20px auto 25px;
  padding:11px 30px;background:#292929;
  color:#ff7777;border:0;border-radius:7px;
 }
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;
+ height:65px;background:#101010;
+ border-top:1px solid #333;
+ display:flex;justify-content:space-around;
+ align-items:center;z-index:10;
+}
+.bottom a{
+ text-decoration:none;color:#999;
+ text-align:center;font-size:12px;
+}
+.bottom a.active{color:white}
+.bottom .ico{font-size:22px;display:block;margin-bottom:3px}
+
+/* MODALS */
 .modal{
  display:none;position:fixed;inset:0;
  background:#000b;z-index:20;
- align-items:center;justify-content:center;padding:18px;
+ align-items:center;justify-content:center;
+ padding:18px;
 }
 .modal.show{display:flex}
 .modal-box{
- background:#202020;border-radius:13px;padding:20px;
- width:100%;max-width:380px;
+ background:#202020;border-radius:13px;
+ padding:20px;width:100%;max-width:380px;
 }
-.modal-box h3{margin-top:0}
+.modal-box h3{margin-bottom:12px}
 .modal-box input,.modal-box textarea{
  width:100%;padding:12px;margin:8px 0;
  border:1px solid #555;border-radius:7px;
@@ -122,10 +232,20 @@ header h3{font-size:19px;margin:0}
  object-fit:cover;display:block;margin:10px auto;
 }
 .story-view{
- max-width:380px;width:100%;max-height:75vh;
- object-fit:contain;border-radius:12px;
+ max-width:100%;width:100%;
+ max-height:70vh;object-fit:contain;
+ border-radius:12px;
 }
 #storyViewer .modal-box{text-align:center}
+@media(max-width:380px){
+ .game-lobby{min-height:420px}
+ .lobby-buttons button{padding:8px 5px;font-size:10px}
+ .lobby-character{
+  transform:translateX(-50%) scale(.85);
+  transform-origin:bottom;
+ }
+ .lobby-pet{left:calc(50% + 70px);font-size:50px}
+}
 </style>
 </head>
 
@@ -136,55 +256,91 @@ header h3{font-size:19px;margin:0}
  <div class="diamond">💎 0</div>
 </header>
 
-<main>
- <section class="profile">
-  <img id="userPhoto" class="avatar" src="" alt="Profile Photo">
-  <h2 id="userName" class="name">Loading...</h2>
+<!-- GAME LOBBY -->
+<section class="game-lobby">
+ <div class="lobby-title">👑 BD VOICE CLUB</div>
 
-  <div class="stats">
-   <div class="stat">
-    <strong id="followingCount">0</strong>
-    <span>Following</span>
-   </div>
-   <div class="stat">
-    <strong id="followersCount">0</strong>
-    <span>Followers</span>
-   </div>
-   <div class="stat">
-    <strong id="likesCount">0</strong>
-    <span>Likes</span>
-   </div>
-  </div>
-
-  <div class="actions">
-   <button onclick="openEdit()">Edit Profile</button>
-   <button onclick="shareProfile()">Share Profile</button>
-  </div>
-
-  <div id="bioText" class="bio"></div>
- </section>
-
- <div class="section-title">Stories</div>
-
- <section class="stories" id="storiesList">
-  <div class="story-item" onclick="addStory()">
-   <div class="story-circle add-story">+</div>
-   Add Story
-  </div>
- </section>
-
- <div class="tabs">
-  <button class="tab active" onclick="changeTab('story',this)">Story</button>
-  <button class="tab" onclick="changeTab('likes',this)">Likes</button>
-  <button class="tab" onclick="changeTab('saved',this)">Saved</button>
+ <div class="lobby-buttons left">
+  <button onclick="location.href='index.html'">🏠 HOME</button>
+  <button onclick="location.href='index.html'">🎧 VOICE ROOM</button>
+  <button onclick="alert('Leaderboard coming soon')">🏆 RANK</button>
+  <button onclick="alert('Rewards coming soon')">🎁 REWARDS</button>
  </div>
 
- <section class="content" id="tabContent">
-  <div class="empty-icon">📷</div>
-  No Stories Yet
- </section>
+ <div class="lobby-buttons right">
+  <button onclick="document.getElementById('myProfile').scrollIntoView({behavior:'smooth'})">👤 PROFILE</button>
+  <button onclick="alert('Settings coming soon')">⚙️ SETTINGS</button>
+ </div>
 
- <button class="logout" onclick="logoutUser()">Log Out</button>
+ <div class="lobby-city"></div>
+
+ <div class="lobby-character">
+  <div class="face">🥷</div>
+  <div class="suit"></div>
+  <div class="feet"><i></i><i></i></div>
+ </div>
+
+ <div class="lobby-pet">🐼</div>
+ <div class="lobby-platform"></div>
+</section>
+
+<button class="lobby-start" onclick="location.href='index.html'">
+ START »
+</button>
+
+<div class="lobby-caption">
+ PLAY · CHAT · MAKE FRIENDS · ENJOY
+</div>
+
+<!-- ORIGINAL PROFILE -->
+<main>
+<section class="profile" id="myProfile">
+ <img id="userPhoto" class="avatar" src="" alt="Profile Photo">
+ <h2 id="userName" class="name">Loading...</h2>
+
+ <div class="stats">
+  <div class="stat">
+   <strong id="followingCount">0</strong>
+   <span>Following</span>
+  </div>
+  <div class="stat">
+   <strong id="followersCount">0</strong>
+   <span>Followers</span>
+  </div>
+  <div class="stat">
+   <strong id="likesCount">0</strong>
+   <span>Likes</span>
+  </div>
+ </div>
+
+ <div class="actions">
+  <button onclick="openEdit()">Edit Profile</button>
+  <button onclick="shareProfile()">Share Profile</button>
+ </div>
+
+ <div id="bioText" class="bio"></div>
+</section>
+
+<div class="section-title">Stories</div>
+<section class="stories" id="storiesList">
+ <div class="story-item" onclick="addStory()">
+  <div class="story-circle add-story">+</div>
+  Add Story
+ </div>
+</section>
+
+<div class="tabs">
+ <button class="tab active" onclick="changeTab('story',this)">Story</button>
+ <button class="tab" onclick="changeTab('likes',this)">Likes</button>
+ <button class="tab" onclick="changeTab('saved',this)">Saved</button>
+</div>
+
+<section class="content" id="tabContent">
+ <div class="empty-icon">📷</div>
+ No Stories Yet
+</section>
+
+<button class="logout" onclick="logoutUser()">Log Out</button>
 </main>
 
 <nav class="bottom">
@@ -199,7 +355,7 @@ header h3{font-size:19px;margin:0}
  </a>
 </nav>
 
-<!-- Edit Profile -->
+<!-- EDIT PROFILE -->
 <div class="modal" id="editModal">
  <div class="modal-box">
   <h3>Edit Profile</h3>
@@ -212,7 +368,7 @@ header h3{font-size:19px;margin:0}
  </div>
 </div>
 
-<!-- Story viewer -->
+<!-- STORY VIEWER -->
 <div class="modal" id="storyViewer">
  <div class="modal-box">
   <div id="storyMedia"></div>
@@ -254,8 +410,9 @@ function storyKey(){
  return "bd_voice_stories_"+currentUser.uid;
 }
 function getStories(){
- try{return JSON.parse(localStorage.getItem(storyKey())||"[]")}
- catch(e){return []}
+ try{
+  return JSON.parse(localStorage.getItem(storyKey())||"[]");
+ }catch(e){return []}
 }
 function saveStories(items){
  localStorage.setItem(storyKey(),JSON.stringify(items));
@@ -403,7 +560,8 @@ function renderStories(){
   circle.className="story-circle";
   if(story.type==="image"){
    const img=document.createElement("img");
-   img.src=story.data;circle.appendChild(img);
+   img.src=story.data;
+   circle.appendChild(img);
   }else{
    circle.textContent="▶";
   }
@@ -424,7 +582,8 @@ window.viewStory=function(index){
  let media;
  if(story.type==="video"){
   media=document.createElement("video");
-  media.controls=true;media.autoplay=true;
+  media.controls=true;
+  media.autoplay=true;
  }else{
   media=document.createElement("img");
  }
