@@ -83,7 +83,6 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
    <span id="diamondBalance">0</span>
   </div>
  </div>
-
  <div class="home-shortcuts">
   <button class="shortcut" onclick="showPage('chats')">
    <span>📡</span>Live Club
@@ -108,21 +107,12 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
 
 <section id="profile" class="page profile-page">
  <h2>My Profile</h2>
-
  <img id="profilePhoto" class="avatar" alt="Profile photo" style="display:none">
-
  <div id="defaultAvatar" class="avatar">👨</div>
-
  <h2 id="profileName">Member</h2>
  <p id="profileUid">Google account</p>
-
- <button class="primary" onclick="editName()">
-  ✏️ Edit Profile Name
- </button>
-
- <button class="primary logout-btn" onclick="logoutUser()">
-  Log Out
- </button>
+ <button class="primary" onclick="editName()">✏️ Edit Profile Name</button>
+ <button class="primary logout-btn" onclick="logoutUser()">Log Out</button>
 </section>
 
 <section id="roomPage" class="page room-screen">
@@ -143,25 +133,17 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
  <div class="section">
   <h3>👥 Members</h3>
   <div class="members">
-   <div class="member">
-    <div class="member-avatar">👨</div>You 🎤
-   </div>
-   <div class="member">
-    <div class="member-avatar">👩</div>Guest
-   </div>
-   <div class="member">
-    <div class="member-avatar">👨</div>Guest
-   </div>
+   <div class="member"><div class="member-avatar">👨</div>You 🎤</div>
+   <div class="member"><div class="member-avatar">👩</div>Guest</div>
+   <div class="member"><div class="member-avatar">👨</div>Guest</div>
   </div>
  </div>
 
  <div class="chat-box">
   <h3 style="margin-bottom:8px">💬 Room Chat</h3>
-
   <div class="messages" id="messages">
    <div class="message">Welcome to BD Voice Club!</div>
   </div>
-
   <div class="chat-input">
    <input id="chatText" placeholder="Type a message...">
    <button onclick="sendMessage()">➤</button>
@@ -173,17 +155,14 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
    <button id="micBtn" onclick="toggleControl('micBtn')">🎙️</button>
    <p>Mic On</p>
   </div>
-
   <div class="control">
    <button id="speakerBtn" onclick="toggleControl('speakerBtn')">🔊</button>
    <p>Speaker On</p>
   </div>
-
   <div class="control">
    <button onclick="alert('Video calling coming soon')">📹</button>
    <p>Video</p>
   </div>
-
   <div class="control">
    <button class="leave" onclick="showPage('home')">📞</button>
    <p>Leave</p>
@@ -194,9 +173,7 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
 <nav class="bottom-menu">
  <button class="menu-item active" onclick="showPage('home',this)">
   <span class="menu-icon">
-   <svg viewBox="0 0 24 24">
-    <path d="M3 11L12 3L21 11V21H14V15H10V21H3Z"/>
-   </svg>
+   <svg viewBox="0 0 24 24"><path d="M3 11L12 3L21 11V21H14V15H10V21H3Z"/></svg>
   </span>
   <span class="menu-label">Home</span>
  </button>
@@ -227,272 +204,194 @@ input{width:100%;padding:14px;margin:8px 0 15px;background:#061d17;color:white;b
 <div class="modal" id="createModal">
  <div class="modal-box">
   <h2>🎙️ Create Voice Room</h2>
-
   <label>Room Name</label>
   <input id="newRoomName" placeholder="Enter room name">
-
   <button class="primary" onclick="createRoom()">Create Room</button>
   <button class="cancel" onclick="closeModal('createModal')">Cancel</button>
  </div>
 </div>
 
-<!-- GOOGLE LOGIN -->
 <div class="auth-overlay" id="authOverlay">
  <div class="auth-card">
   <h1>BD <span style="color:#00ed80">VOICE CLUB</span></h1>
-
-  <p class="auth-sub">
-   আপনার Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন
-  </p>
-
-  <button class="primary" id="googleLoginBtn" onclick="googleLogin()">
-   🌐 Continue with Google
-  </button>
-
+  <p class="auth-sub">আপনার Google অ্যাকাউন্ট দিয়ে প্রবেশ করুন</p>
+  <button class="primary" id="googleLoginBtn" onclick="googleLogin()">🌐 Continue with Google</button>
   <p class="auth-error" id="authError"></p>
-
   <p style="color:#8eaf9f;font-size:11px;text-align:center;margin-top:8px">
    একবার লগইন করলে পরেরবার স্বয়ংক্রিয়ভাবে প্রবেশ হবে।
   </p>
  </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- FIREBASE GOOGLE AUTH -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 
-<script>
-/* SUPABASE CONFIG */
-const SUPABASE_URL='https://gkpcyicpssvjaguwpufh.supabase.co';
+import {
+ getAuth,
+ GoogleAuthProvider,
+ signInWithPopup,
+ onAuthStateChanged,
+ setPersistence,
+ browserLocalPersistence,
+ signOut,
+ updateProfile
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-const SUPABASE_KEY='sb_publishable_tacxZELy1PB4O8eY9-I4bw_nTDl7Ery';
+const firebaseConfig = {
+ apiKey: "AIzaSyD3inLSPyOyO1vmPJO-gY99ktzdgP58UiU",
+ authDomain: "bd-top-up-7cc7b.firebaseapp.com",
+ projectId: "bd-top-up-7cc7b",
+ storageBucket: "bd-top-up-7cc7b.firebasestorage.app",
+ messagingSenderId: "106650467176",
+ appId: "1:106650467176:web:204865206e7a9e3ad2b4dd",
+ measurementId: "G-H6S8HE3CNV"
+};
 
-let supabaseClient=null;
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
 
+provider.setCustomParameters({
+ prompt:"select_account"
+});
 
-/* AUTH ERROR */
 function showAuthError(message){
  const el=document.getElementById('authError');
  if(el)el.textContent=message||'';
 }
 
-
-/* GOOGLE LOGIN */
 async function googleLogin(){
-
- if(!supabaseClient){
-  showAuthError('Supabase সংযোগ হচ্ছে না। পেজ রিফ্রেশ করুন।');
-  return;
- }
-
  const btn=document.getElementById('googleLoginBtn');
-
  btn.disabled=true;
  btn.textContent='Google খুলছে...';
-
  showAuthError('');
 
  try{
-
-  const {error}=await supabaseClient.auth.signInWithOAuth({
-   provider:'google',
-
-   options:{
-    redirectTo:window.location.origin+window.location.pathname,
-
-    queryParams:{
-     prompt:'select_account'
-    }
-   }
-  });
-
-  if(error)throw error;
-
+  await setPersistence(auth,browserLocalPersistence);
+  await signInWithPopup(auth,provider);
  }catch(error){
+  console.error(error);
+  let message=error.message||'Google Login করা যায়নি।';
 
-  showAuthError(error.message||'Google Login করা যায়নি।');
+  if(error.code==='auth/unauthorized-domain'){
+   message='Firebase Authentication Settings-এ shohagkhan017500411-wq.github.io domain যোগ করুন।';
+  }else if(error.code==='auth/popup-blocked'){
+   message='ব্রাউজারে Popup অনুমতি দিন, তারপর আবার চেষ্টা করুন।';
+  }
 
+  showAuthError(message);
   btn.disabled=false;
   btn.textContent='🌐 Continue with Google';
  }
 }
 
-
-/* SHOW GOOGLE PROFILE */
 function showSignedIn(user){
-
  document.getElementById('authOverlay').classList.add('auth-hidden');
 
- const meta=user.user_metadata||{};
-
- const name=
-  meta.full_name||
-  meta.name||
-  meta.display_name||
-  user.email||
-  'Member';
-
- document.getElementById('profileName').textContent=name;
+ document.getElementById('profileName').textContent=
+  user.displayName||user.email||'Member';
 
  document.getElementById('profileUid').textContent=
   user.email||'Google account';
 
  const photo=document.getElementById('profilePhoto');
-
  const fallback=document.getElementById('defaultAvatar');
 
- const avatar=meta.avatar_url||meta.picture||'';
-
- if(avatar){
-
-  photo.src=avatar;
+ if(user.photoURL){
+  photo.src=user.photoURL;
   photo.style.display='block';
   fallback.style.display='none';
-
  }else{
-
   photo.removeAttribute('src');
   photo.style.display='none';
   fallback.style.display='grid';
  }
 }
 
-
-/* CLEAR PROFILE AFTER LOGOUT */
 function clearSignedInProfile(){
-
  document.getElementById('profileName').textContent='Member';
-
  document.getElementById('profileUid').textContent='Google account';
 
  const photo=document.getElementById('profilePhoto');
-
  photo.removeAttribute('src');
  photo.style.display='none';
 
  document.getElementById('defaultAvatar').style.display='grid';
 }
 
-
-/* LOGOUT */
 async function logoutUser(){
+ try{
+  await signOut(auth);
+  clearSignedInProfile();
+  showPage('home');
 
- if(!supabaseClient)return;
+  document.getElementById('authOverlay').classList.remove('auth-hidden');
 
- const {error}=await supabaseClient.auth.signOut({
-  scope:'local'
- });
-
- if(error){
-  alert(error.message);
-  return;
+  const btn=document.getElementById('googleLoginBtn');
+  btn.disabled=false;
+  btn.textContent='🌐 Continue with Google';
+ }catch(error){
+  alert(error.message||'Logout করা যায়নি।');
  }
-
- clearSignedInProfile();
-
- showPage('home');
-
- document.getElementById('authOverlay').classList.remove('auth-hidden');
-
- const btn=document.getElementById('googleLoginBtn');
-
- btn.disabled=false;
- btn.textContent='🌐 Continue with Google';
 }
 
+async function editName(){
+ const user=auth.currentUser;
+ if(!user)return;
 
-/* INITIALIZE AUTH */
-async function initVoiceClubAuth(){
+ const name=prompt('আপনার নতুন নাম লিখুন');
+ if(!name||!name.trim())return;
 
  try{
-
-  if(!window.supabase){
-   showAuthError('Supabase লাইব্রেরি লোড হয়নি।');
-   return;
-  }
-
-  supabaseClient=window.supabase.createClient(
-   SUPABASE_URL,
-   SUPABASE_KEY,
-   {
-    auth:{
-     persistSession:true,
-     autoRefreshToken:true,
-     detectSessionInUrl:true
-    }
-   }
-  );
-
-  const {data:{session},error}=await supabaseClient.auth.getSession();
-
-  if(error)throw error;
-
-  if(session&&session.user){
-
-   showSignedIn(session.user);
-
-  }else{
-
-   document.getElementById('authOverlay').classList.remove('auth-hidden');
-  }
-
-  supabaseClient.auth.onAuthStateChange((_event,newSession)=>{
-
-   if(newSession&&newSession.user){
-
-    showSignedIn(newSession.user);
-
-   }else{
-
-    clearSignedInProfile();
-
-    document.getElementById('authOverlay').classList.remove('auth-hidden');
-   }
-  });
-
+  await updateProfile(user,{displayName:name.trim()});
+  showSignedIn(user);
  }catch(error){
-
-  showAuthError(error.message||'Supabase সংযোগ ব্যর্থ হয়েছে।');
+  alert(error.message||'নাম পরিবর্তন করা যায়নি।');
  }
 }
 
+onAuthStateChanged(auth,(user)=>{
+ if(user){
+  showSignedIn(user);
+ }else{
+  clearSignedInProfile();
+  document.getElementById('authOverlay').classList.remove('auth-hidden');
+ }
+});
 
-/* PAGE NAVIGATION */
+window.googleLogin=googleLogin;
+window.logoutUser=logoutUser;
+window.editName=editName;
+</script>
+
+<script>
 function showPage(id,button){
-
  document.querySelectorAll('.page').forEach(p=>{
   p.classList.remove('active');
  });
 
  const page=document.getElementById(id);
-
  if(page)page.classList.add('active');
 
  document.querySelectorAll('.bottom-menu .menu-item')
  .forEach(b=>b.classList.remove('active'));
 
  if(button){
-
   button.classList.add('active');
-
  }else if(id==='home'){
-
   document.querySelector('.bottom-menu .menu-item:first-child').classList.add('active');
-
  }else if(id==='profile'){
-
   document.querySelector('.bottom-menu .menu-item:last-child').classList.add('active');
  }
 
  window.scrollTo(0,0);
 }
 
-
-/* MENU */
 function toggleMenu(){
  alert('Menu coming soon');
 }
 
-
-/* MODAL */
 function openModal(id){
  document.getElementById(id).style.display='flex';
 }
@@ -501,32 +400,23 @@ function closeModal(id){
  document.getElementById(id).style.display='none';
 }
 
-
-/* JOIN ROOM */
 function joinRoom(name){
-
  document.getElementById('roomTitle').textContent=name;
-
  document.getElementById('hostName').textContent=name+' Host';
 
  document.getElementById('messages').innerHTML=
  '<div class="message">Welcome to '+escapeHTML(name)+'!</div>';
 
  document.getElementById('micBtn').classList.remove('off');
-
  document.getElementById('speakerBtn').classList.remove('off');
 
  document.getElementById('micBtn').nextElementSibling.textContent='Mic On';
-
  document.getElementById('speakerBtn').nextElementSibling.textContent='Speaker On';
 
  showPage('roomPage');
 }
 
-
-/* CREATE ROOM */
 function createRoom(){
-
  let name=document.getElementById('newRoomName').value.trim();
 
  if(!name){
@@ -535,83 +425,39 @@ function createRoom(){
  }
 
  document.getElementById('newRoomName').value='';
-
  closeModal('createModal');
-
  joinRoom(name);
 }
 
-
-/* MIC AND SPEAKER */
 function toggleControl(id){
-
  let btn=document.getElementById(id);
-
  btn.classList.toggle('off');
 
  if(id==='micBtn'){
-
   btn.nextElementSibling.textContent=
    btn.classList.contains('off')?'Mic Off':'Mic On';
-
  }else{
-
   btn.nextElementSibling.textContent=
    btn.classList.contains('off')?'Speaker Off':'Speaker On';
  }
 }
 
-
-/* CHAT */
 function sendMessage(){
-
  let input=document.getElementById('chatText');
-
  let value=input.value.trim();
 
  if(!value)return;
 
  let msg=document.createElement('div');
-
  msg.className='message';
-
  msg.textContent='You: '+value;
 
  document.getElementById('messages').appendChild(msg);
-
  input.value='';
-
  document.getElementById('messages').scrollTop=99999;
 }
 
-
-/* EDIT PROFILE NAME */
-async function editName(){
-
- if(!supabaseClient)return;
-
- let name=prompt('আপনার নতুন নাম লিখুন');
-
- if(!name||!name.trim())return;
-
- const {data,error}=await supabaseClient.auth.updateUser({
-  data:{
-   display_name:name.trim()
-  }
- });
-
- if(error){
-  alert(error.message);
-  return;
- }
-
- showSignedIn(data.user);
-}
-
-
-/* HTML ESCAPE */
 function escapeHTML(s){
-
  return s.replace(/[&<>"']/g,c=>({
   '&':'&amp;',
   '<':'&lt;',
@@ -620,11 +466,7 @@ function escapeHTML(s){
   "'":'&#39;'
  }[c]));
 }
-
-
-/* START */
-initVoiceClubAuth();
-
 </script>
+
 </body>
 </html>
